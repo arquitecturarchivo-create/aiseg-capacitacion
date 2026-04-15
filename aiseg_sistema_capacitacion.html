@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AISEG SAS — Sistema de Capacitación Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#061525;--steel:#0D2B4A;--mid:#15406E;--blue:#1A5F9C;
+  --gold:#C8922A;--gold2:#FFF6E0;--gold-light:#E8B84B;
+  --white:#FFFFFF;--off:#F4F7FB;--border:#D4DFEE;
+  --txt:#061525;--muted:#4A6280;--light:#8AA0BC;
+  --green:#1A7A3A;--green2:#E8F7EE;
+  --red:#B71C1C;--red2:#FFEBEE;
+  --cyan:#0288A8;--cyan2:#E0F4F8;
+  --orange:#D4600A;--orange2:#FFF0E6;
+  --purple:#5B2D9A;--purple2:#F0E8FF;
+}
+body{font-family:'Inter',sans-serif;background:var(--off);color:var(--txt);min-height:100vh;}
+
+/* ===== TOPBAR ===== */
+.topbar{background:var(--navy);padding:8px 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-shield{width:36px;height:40px;}
+.logo-text{font-family:'Rajdhani',sans-serif;}
+.logo-text .l1{font-size:1.3rem;font-weight:700;color:var(--gold-light);letter-spacing:2px;line-height:1;}
+.logo-text .l2{font-size:9px;color:rgba(255,255,255,0.5);letter-spacing:3px;text-transform:uppercase;}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:livepulse 2s infinite;}
+@keyframes livepulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.topbar-right span{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:1px;}
+
+/* ===== HERO ===== */
+.hero{background:var(--steel);position:relative;overflow:hidden;padding:2.5rem 1.5rem 2rem;}
+.hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,146,42,0.025) 40px,rgba(200,146,42,0.025) 41px);pointer-events:none;}
+.hero-accent{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);}
+.hero-inner{position:relative;max-width:900px;margin:0 auto;}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(200,146,42,0.15);border:1px solid rgba(200,146,42,0.3);border-radius:5px;padding:4px 12px;font-size:11px;font-weight:600;letter-spacing:2px;color:var(--gold-light);text-transform:uppercase;margin-bottom:1rem;}
+.hero h1{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);color:#fff;line-height:1.05;margin-bottom:0.6rem;}
+.hero h1 .g{color:var(--gold-light);}
+.hero-sub{font-size:0.92rem;color:rgba(255,255,255,0.55);max-width:650px;line-height:1.7;margin-bottom:1.5rem;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:5px 12px;font-size:12px;color:rgba(255,255,255,0.7);}
+.chip b{color:var(--gold-light);font-family:'Rajdhani',sans-serif;font-size:0.95rem;}
+
+/* ===== NAV TABS ===== */
+.nav-tabs{background:var(--navy);overflow-x:auto;scrollbar-width:none;display:flex;border-bottom:1px solid rgba(255,255,255,0.06);}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.ntab{flex:none;display:flex;align-items:center;gap:6px;padding:0.85rem 1.1rem;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);background:transparent;border:none;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all 0.2s;}
+.ntab:hover{color:rgba(255,255,255,0.8);}
+.ntab.on{color:var(--gold-light);border-bottom-color:var(--gold);}
+
+/* ===== MAIN ===== */
+.wrap{max-width:960px;margin:0 auto;padding:2rem 1.5rem;}
+.pane{display:none;animation:fin 0.25s ease;}
+.pane.on{display:block;}
+@keyframes fin{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== TYPOGRAPHY ===== */
+h2{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.7rem;color:var(--steel);margin-bottom:0.3rem;}
+h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;color:var(--mid);margin-bottom:0.4rem;}
+h4{font-size:0.93rem;font-weight:600;color:var(--txt);margin-bottom:0.25rem;}
+.lead{font-size:0.93rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;}
+
+/* ===== CARDS ===== */
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1rem;}
+.card-g{border-left:4px solid var(--gold);}
+.card-c{border-left:4px solid var(--cyan);}
+.card-gr{border-left:4px solid var(--green);}
+.card-r{border-left:4px solid var(--red);}
+.card-p{border-left:4px solid var(--purple);}
+.dark{background:var(--navy);color:#fff;border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.dark h3{color:var(--gold-light);margin-bottom:0.6rem;}
+.dark p,.dark li{font-size:0.88rem;color:rgba(255,255,255,0.72);line-height:1.65;}
+.dark ul{padding-left:1.1rem;}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1rem;}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1rem;}
+
+/* ===== TAGS ===== */
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.5px;padding:2px 8px;border-radius:4px;text-transform:uppercase;}
+.tg{background:var(--gold2);color:#6A3A00;}
+.tc{background:var(--cyan2);color:#005060;}
+.tl{background:var(--green2);color:#1B4A1C;}
+.tr{background:var(--red2);color:#8B0000;}
+.tp{background:var(--purple2);color:#3A1870;}
+.to{background:var(--orange2);color:#5A2A00;}
+
+/* ===== TABLE ===== */
+.tbl{overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin-bottom:1rem;}
+table{width:100%;border-collapse:collapse;font-size:0.86rem;}
+th{background:var(--steel);color:#fff;padding:9px 13px;text-align:left;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.88rem;letter-spacing:0.5px;}
+td{padding:9px 13px;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:nth-child(even) td{background:#F8FAFD;}
+
+/* ===== STEP ===== */
+.step{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.25rem;}
+.sn{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.95rem;}
+.sb h4{font-weight:600;font-size:0.92rem;color:var(--navy);margin-bottom:0.2rem;}
+.sb p{font-size:0.87rem;color:var(--muted);line-height:1.6;}
+.sb ul{padding-left:1.1rem;margin-top:0.3rem;}
+.sb ul li{font-size:0.86rem;color:var(--muted);margin-bottom:0.2rem;}
+
+/* ===== PHASE BLOCK ===== */
+.phase-block{background:var(--mid);color:#fff;border-radius:10px;padding:0.9rem 1.3rem;margin:1.5rem 0 1rem;display:flex;align-items:center;gap:10px;}
+.phase-block .pn{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.4rem;color:var(--gold-light);}
+.phase-block h3{color:#fff;margin:0;font-size:0.95rem;}
+
+/* ===== ACCORDION ===== */
+.acc{background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;overflow:hidden;}
+.acc-h{display:flex;align-items:center;gap:10px;padding:0.9rem 1.1rem;cursor:pointer;transition:background 0.15s;}
+.acc-h:hover{background:var(--off);}
+.acc-icon{width:30px;height:30px;border-radius:7px;background:var(--navy);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.95rem;flex-shrink:0;}
+.acc-title{flex:1;font-weight:600;font-size:0.9rem;color:var(--navy);}
+.acc-sub{font-size:11px;color:var(--light);}
+.acc-arr{font-size:14px;color:var(--light);transition:transform 0.2s;flex-shrink:0;}
+.acc-body{display:none;padding:1rem 1.1rem 1.1rem;border-top:1px solid var(--border);background:#FAFBFD;}
+.acc-body.open{display:block;}
+.acc-body p{font-size:0.87rem;color:var(--muted);line-height:1.65;margin-bottom:0.5rem;}
+.acc-body ul{padding-left:1rem;}
+.acc-body li{font-size:0.86rem;color:var(--muted);margin-bottom:0.2rem;line-height:1.5;}
+
+/* ===== PLATFORM ECOSYSTEM ===== */
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;margin-bottom:1.5rem;}
+.platform-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;transition:transform 0.2s;}
+.platform-card:hover{transform:translateY(-2px);}
+.pc-icon{font-size:28px;margin-bottom:0.5rem;}
+.pc-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.95rem;color:var(--steel);margin-bottom:0.2rem;}
+.pc-role{font-size:11px;color:var(--light);line-height:1.4;}
+
+/* ===== TIMELINE ===== */
+.timeline{position:relative;padding-left:1.75rem;margin-top:1rem;}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--border);}
+.tl-item{position:relative;margin-bottom:1.25rem;}
+.tl-dot{position:absolute;left:-1.75rem;top:3px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid var(--white);box-shadow:0 0 0 2px var(--gold);}
+.tl-dot.cyan{background:var(--cyan);box-shadow:0 0 0 2px var(--cyan);}
+.tl-dot.green{background:var(--green);box-shadow:0 0 0 2px var(--green);}
+.tl-dot.red{background:var(--red);box-shadow:0 0 0 2px var(--red);}
+.tl-dot.purple{background:var(--purple);box-shadow:0 0 0 2px var(--purple);}
+.tl-item h4{font-weight:600;font-size:0.9rem;color:var(--navy);margin-bottom:0.15rem;}
+.tl-item p{font-size:0.85rem;color:var(--muted);line-height:1.55;}
+.tl-week{display:inline-block;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.78rem;background:var(--navy);color:var(--gold-light);padding:2px 8px;border-radius:4px;margin-bottom:4px;letter-spacing:0.5px;}
+
+/* ===== METRICS ===== */
+.met-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.85rem;margin:1rem 0;}
+.met{border-radius:10px;padding:1rem;text-align:center;}
+.mv{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.8rem;line-height:1;}
+.ml{font-size:11px;font-weight:500;margin-top:4px;}
+.ms{font-size:10px;opacity:0.65;margin-top:2px;}
+.m1{background:var(--cyan2);color:#005060;}
+.m2{background:var(--gold2);color:#6A3A00;}
+.m3{background:var(--green2);color:#1B4A1C;}
+.m4{background:var(--purple2);color:#3A1870;}
+.m5{background:var(--orange2);color:#5A2A00;}
+.m6{background:var(--red2);color:#8B0000;}
+
+/* ===== NOTIFICATION BLOCKS ===== */
+.notif-card{border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:0.8rem;display:flex;gap:1rem;align-items:flex-start;}
+.notif-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px;}
+.notif-body h4{font-size:0.9rem;font-weight:600;margin-bottom:0.2rem;}
+.notif-body p{font-size:0.84rem;line-height:1.55;}
+.notif-body .time-badge{display:inline-block;font-size:10px;font-weight:600;background:rgba(0,0,0,0.12);padding:2px 7px;border-radius:4px;margin-top:5px;}
+.nc-wa{background:#E8F5E9;border-left:4px solid #25D366;}
+.nc-wa h4{color:#1B5E20;}
+.nc-wa p{color:#2E7D32;}
+.nc-wa .time-badge{background:rgba(27,94,32,0.15);color:#1B5E20;}
+.nc-gm{background:var(--cyan2);border-left:4px solid var(--cyan);}
+.nc-gm h4{color:#005060;}
+.nc-gm p{color:#0288A8;}
+.nc-gm .time-badge{background:rgba(2,136,168,0.15);color:#005060;}
+.nc-al{background:var(--red2);border-left:4px solid var(--red);}
+.nc-al h4{color:#8B0000;}
+.nc-al p{color:#B71C1C;}
+
+/* ===== CODE BLOCK ===== */
+.code{background:#061525;color:#7FFFD4;font-family:monospace;font-size:0.8rem;padding:1rem 1.1rem;border-radius:8px;margin:.75rem 0;line-height:1.7;white-space:pre-wrap;overflow-x:auto;}
+
+/* ===== ALERT BOXES ===== */
+.warn{background:var(--gold2);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:.6rem 0;font-size:0.85rem;color:#5A3A00;line-height:1.6;}
+.info{background:var(--cyan2);border-left:4px solid var(--cyan);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:.6rem 0;font-size:0.85rem;color:#005060;line-height:1.6;}
+.ok{background:var(--green2);border-left:4px solid var(--green);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:.6rem 0;font-size:0.85rem;color:#1B4A1C;line-height:1.6;}
+.alert-red{background:var(--red2);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:.6rem 0;font-size:0.85rem;color:#8B0000;line-height:1.6;}
+
+/* ===== PILLS ===== */
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:.75rem 0;}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--white);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;}
+.dot{width:7px;height:7px;border-radius:50%;}
+.dc{background:var(--cyan);}
+.dg{background:var(--gold);}
+.dl{background:var(--green);}
+.dr{background:var(--red);}
+.dp{background:var(--purple);}
+
+/* ===== DASHBOARD MOCK ===== */
+.db-mock{background:var(--navy);border-radius:12px;padding:1.25rem;margin-bottom:1rem;}
+.db-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.db-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;color:var(--gold-light);}
+.db-badge{background:rgba(34,197,94,0.2);color:#22C55E;font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;letter-spacing:1px;}
+.db-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.6rem;margin-bottom:1rem;}
+.db-stat{background:rgba(255,255,255,0.06);border-radius:8px;padding:0.75rem;text-align:center;}
+.db-stat .val{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.5rem;color:var(--gold-light);}
+.db-stat .lbl{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:0.5px;margin-top:2px;}
+.db-bar-wrap{margin-bottom:0.6rem;}
+.db-bar-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;}
+.db-bar{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;}
+.db-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+
+/* ===== CERT MOCK ===== */
+.cert-mock{background:linear-gradient(135deg,#0D2B4A,#15406E);border:1px solid var(--gold);border-radius:12px;padding:1.5rem;text-align:center;position:relative;overflow:hidden;}
+.cert-mock::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(200,146,42,0.08);}
+.cert-shield{font-size:2.5rem;margin-bottom:0.5rem;}
+.cert-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.3rem;color:var(--gold-light);margin-bottom:0.25rem;}
+.cert-sub{font-size:0.85rem;color:rgba(255,255,255,0.6);margin-bottom:1rem;}
+.cert-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;border-top:1px solid rgba(200,146,42,0.3);border-bottom:1px solid rgba(200,146,42,0.3);padding:0.5rem 0;margin:0.5rem 0;}
+.cert-details{display:flex;justify-content:center;gap:2rem;margin-top:0.75rem;}
+.cert-d{font-size:11px;color:rgba(255,255,255,0.5);}
+.cert-d b{display:block;font-size:12px;color:var(--gold-light);}
+
+/* ===== FLOW DIAGRAM ===== */
+.flow{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding-bottom:1rem;margin-bottom:1rem;}
+.flow-step{flex:none;text-align:center;min-width:110px;}
+.flow-box{background:var(--steel);color:#fff;border-radius:8px;padding:0.6rem 0.5rem;font-size:11px;font-weight:600;margin:0 4px;line-height:1.3;border:1px solid rgba(200,146,42,0.3);}
+.flow-box.active{background:var(--gold);color:var(--navy);}
+.flow-box .fi{font-size:1.2rem;display:block;margin-bottom:3px;}
+.flow-arrow{display:flex;align-items:center;padding:0 2px;color:var(--gold);font-size:1.2rem;margin-top:18px;flex-shrink:0;}
+
+/* ===== FOOTER ===== */
+.ft{background:var(--navy);color:rgba(255,255,255,0.35);text-align:center;padding:1.25rem;font-size:12px;margin-top:2rem;}
+.ft strong{color:var(--gold-light);}
+
+/* RESPONSIVE */
+@media(max-width:600px){.wrap{padding:1.25rem 1rem;}.hero{padding:1.75rem 1rem;}.flow{flex-direction:column;}.flow-arrow{transform:rotate(90deg);margin:4px auto;}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo-wrap">
+    <svg class="logo-shield" viewBox="0 0 36 40" fill="none">
+      <path d="M18 1L3 7V19C3 28 10 35.5 18 38C26 35.5 33 28 33 19V7L18 1Z" fill="#0D2B4A" stroke="#C8922A" stroke-width="1.5"/>
+      <path d="M18 6L7 11V19C7 26 12 32 18 34C24 32 29 26 29 19V11L18 6Z" fill="#15406E"/>
+      <text x="18" y="23" text-anchor="middle" font-family="Rajdhani,sans-serif" font-weight="700" font-size="9" fill="#C8922A">AISEG</text>
+    </svg>
+    <div class="logo-text">
+      <div class="l1">AISEG SAS</div>
+      <div class="l2">Seguridad · Formación · Excelencia</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="live-dot"></div>
+    <span>Sistema activo</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Sistema Integral de Capacitación Digital</div>
+    <h1>Plataforma de <span class="g">Formación 360°</span><br>para Guardas de Seguridad</h1>
+    <p class="hero-sub">Google Classroom · Google Forms · Document Studio · Looker Studio · WhatsApp · Gmail. Un ecosistema completo que capacita, evalúa, certifica, mide y alerta — automáticamente, en tiempo real.</p>
+    <div class="hero-chips">
+      <div class="chip"><b>7</b> plataformas integradas</div>
+      <div class="chip"><b>100%</b> trazable y auditable</div>
+      <div class="chip"><b>Auto</b> certificación digital</div>
+      <div class="chip"><b>0 $</b> costo de plataforma</div>
+      <div class="chip"><b>24/7</b> disponibilidad</div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="ntab on" onclick="go('eco',this)">🌐 Ecosistema</button>
+  <button class="ntab" onclick="go('curso',this)">🎓 Curso: Atención al Cliente</button>
+  <button class="ntab" onclick="go('eval',this)">📝 Evaluación y Certificados</button>
+  <button class="ntab" onclick="go('notif',this)">📲 Notificaciones</button>
+  <button class="ntab" onclick="go('dash',this)">📊 Dashboard y Base de Datos</button>
+  <button class="ntab" onclick="go('timeline',this)">📅 Línea de Tiempo</button>
+</div>
+
+<div class="wrap">
+
+<!-- ===== TAB 1: ECOSISTEMA ===== -->
+<div class="pane on" id="p-eco">
+  <h2>Ecosistema de plataformas integradas</h2>
+  <p class="lead">Cada herramienta cumple un rol específico en el ciclo de capacitación. Juntas forman un sistema que opera de forma casi completamente automática.</p>
+
+  <div class="dark" style="margin-bottom:1.5rem;">
+    <h3>Conocimiento que protege. Tecnología que no falla.</h3>
+    <p>AISEG SAS implementa un modelo de capacitación digital que elimina el papel, los salones físicos y las listas en Excel desactualizadas. Cada guarda tiene un expediente digital vivo: qué aprendió, cuándo, qué nota obtuvo y si está al día o en alerta. La dirección ve todo en tiempo real desde un dashboard. Los entes de control encuentran la evidencia en segundos.</p>
+  </div>
+
+  <h3>Las 7 plataformas del sistema</h3>
+  <div class="platform-grid" style="margin-top:.75rem;">
+    <div class="platform-card"><div class="pc-icon">🏫</div><div class="pc-name">Google Classroom</div><div class="pc-role">Aula virtual, contenido, tareas y módulos del curso</div></div>
+    <div class="platform-card"><div class="pc-icon">📝</div><div class="pc-name">Google Forms</div><div class="pc-role">Evaluaciones y pruebas con calificación automática</div></div>
+    <div class="platform-card"><div class="pc-icon">📜</div><div class="pc-name">Document Studio</div><div class="pc-role">Generación automática de certificados PDF al aprobar</div></div>
+    <div class="platform-card"><div class="pc-icon">📊</div><div class="pc-name">Looker Studio</div><div class="pc-role">Dashboards personalizados en tiempo real para la empresa</div></div>
+    <div class="platform-card"><div class="pc-icon">📋</div><div class="pc-name">Google Sheets</div><div class="pc-name" style="font-size:11px;font-weight:400;color:var(--light);">Base de datos central de guardas, notas y alertas</div></div>
+    <div class="platform-card"><div class="pc-icon">💬</div><div class="pc-name">WhatsApp</div><div class="pc-role">Notificaciones push a guardas con horarios controlados</div></div>
+    <div class="platform-card"><div class="pc-icon">📧</div><div class="pc-name">Gmail</div><div class="pc-role">Comunicaciones oficiales, invitaciones y reportes formales</div></div>
+  </div>
+
+  <h3>Flujo completo del sistema</h3>
+  <div class="flow" style="margin-top:.75rem;">
+    <div class="flow-step"><div class="flow-box"><span class="fi">🏫</span>Classroom<br>Módulos</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-box"><span class="fi">📝</span>Forms<br>Evaluación</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-box active"><span class="fi">✅</span>¿Aprobó?</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-box"><span class="fi">📜</span>Doc Studio<br>Certificado</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-box"><span class="fi">📋</span>Sheets<br>Registro BD</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="flow-box"><span class="fi">📊</span>Dashboard<br>Tiempo real</div></div>
+  </div>
+  <div class="info" style="margin-top:0;">Si NO aprueba → Sheets registra el intento → al tercer fallo → alerta automática → instructor programa refuerzo → nuevo intento</div>
+
+  <h3 style="margin-top:1.5rem;">Cómo interactúan las plataformas entre sí</h3>
+  <div class="tbl" style="margin-top:.75rem;">
+    <table>
+      <tr><th>Plataforma origen</th><th>Se conecta con</th><th>Qué transfiere automáticamente</th></tr>
+      <tr><td><strong>Google Classroom</strong></td><td>Google Forms</td><td>Lanza el cuestionario vinculado al módulo; nota regresa a Classroom</td></tr>
+      <tr><td><strong>Google Forms</strong></td><td>Google Sheets</td><td>Cada respuesta del guarda se registra en la hoja de base de datos en tiempo real</td></tr>
+      <tr><td><strong>Google Sheets</strong></td><td>Document Studio</td><td>Cuando la nota ≥ 70, Document Studio genera el certificado PDF automáticamente</td></tr>
+      <tr><td><strong>Google Sheets</strong></td><td>Looker Studio</td><td>Alimenta los dashboards con datos actualizados de notas, progreso y alertas</td></tr>
+      <tr><td><strong>Google Sheets</strong></td><td>Gmail (Apps Script)</td><td>Envía correos de bienvenida, recordatorios y alertas de refuerzo automáticamente</td></tr>
+      <tr><td><strong>Document Studio</strong></td><td>Gmail + Drive</td><td>Envía el certificado PDF al correo del guarda y lo archiva en Google Drive</td></tr>
+      <tr><td><strong>Apps Script / Zapier</strong></td><td>WhatsApp API</td><td>Notificaciones push según horario definido por la empresa</td></tr>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.5rem;">Por qué Document Studio es extraordinario</h3>
+  <div class="grid2">
+    <div class="card card-g">
+      <span class="tag tg">Automático</span>
+      <h3 style="margin-top:.5rem;">Certificados sin intervención humana</h3>
+      <p style="font-size:.87rem;color:var(--muted);">En el momento en que el guarda envía el formulario y obtiene nota ≥ 70, Document Studio genera su certificado PDF con nombre, nota, fecha y firma digital del instructor — en menos de 30 segundos.</p>
+    </div>
+    <div class="card card-c">
+      <span class="tag tc">Personalizado</span>
+      <h3 style="margin-top:.5rem;">Cada certificado es único</h3>
+      <p style="font-size:.87rem;color:var(--muted);">Usa una plantilla de Google Slides con marcadores de posición. Reemplaza automáticamente: nombre del guarda, tema del curso, fecha, nota obtenida, número de certificado y código QR de verificación.</p>
+    </div>
+    <div class="card card-gr">
+      <span class="tag tl">Almacenamiento</span>
+      <h3 style="margin-top:.5rem;">Archivado automático en Drive</h3>
+      <p style="font-size:.87rem;color:var(--muted);">Cada certificado se guarda en la carpeta del guarda dentro de Google Drive, organizando automáticamente el expediente digital por nombre, año y tema de capacitación.</p>
+    </div>
+    <div class="card card-p">
+      <span class="tag tp">Trazabilidad</span>
+      <h3 style="margin-top:.5rem;">Código QR verificable</h3>
+      <p style="font-size:.87rem;color:var(--muted);">Cada certificado incluye un código QR que permite a cualquier auditor verificar la autenticidad del documento, la fecha de emisión y la nota obtenida — desde un celular en segundos.</p>
+    </div>
+  </div>
+
+  <h3>Beneficios del sistema completo</h3>
+  <div class="pills" style="margin-top:.75rem;">
+    <div class="pill"><span class="dot dg"></span>Cero papel en todo el proceso</div>
+    <div class="pill"><span class="dot dc"></span>Certificación automática al aprobar</div>
+    <div class="pill"><span class="dot dl"></span>Alertas inteligentes por fallo repetido</div>
+    <div class="pill"><span class="dot dr"></span>Dashboard en tiempo real para la dirección</div>
+    <div class="pill"><span class="dot dp"></span>Expediente laboral digital por guarda</div>
+    <div class="pill"><span class="dot dg"></span>Auditorías con evidencia en segundos</div>
+    <div class="pill"><span class="dot dc"></span>Notificaciones en horario controlado</div>
+    <div class="pill"><span class="dot dl"></span>Guardas ven su propio progreso</div>
+    <div class="pill"><span class="dot dr"></span>Escalable a miles de empleados</div>
+    <div class="pill"><span class="dot dp"></span>Costo de plataformas: $0</div>
+  </div>
+</div>
+
+<!-- ===== TAB 2: CURSO ATENCIÓN AL CLIENTE ===== -->
+<div class="pane" id="p-curso">
+  <h2>Curso: Atención al Cliente en Seguridad Privada</h2>
+  <p class="lead">Desarrollo completo paso a paso de una capacitación puntual en Google Classroom. Este tema es estratégico: el guarda es la cara de la empresa ante el cliente. Una mala atención puede costar contratos.</p>
+
+  <div class="dark">
+    <h3>¿Por qué "Atención al Cliente"?</h3>
+    <ul>
+      <li>Es la competencia #1 evaluada por los clientes contratantes en auditorías de servicio.</li>
+      <li>Un guarda bien entrenado en atención al cliente reduce quejas en un 60%.</li>
+      <li>Es exigido en los contratos con empresas del sector retail, banca y salud.</li>
+      <li>Es evaluable, multimedia y práctico — ideal para demostrar el poder de Classroom.</li>
+    </ul>
+  </div>
+
+  <h3>Objetivo del curso</h3>
+  <div class="card card-g">
+    <p style="font-size:.9rem;color:var(--muted);">Al finalizar este curso, el guarda será capaz de: <strong>saludar y orientar al usuario correctamente, manejar situaciones de conflicto con protocolos definidos, comunicarse de forma clara y respetuosa, y transmitir la imagen corporativa de AISEG SAS en cada interacción.</strong></p>
+  </div>
+
+  <h3>Estructura del curso — 4 módulos</h3>
+  <div style="margin-top:.75rem;">
+    <div class="acc">
+      <div class="acc-h" onclick="tog(this)"><div class="acc-icon">M1</div><div><div class="acc-title">Módulo 1 — El guarda como imagen de la empresa</div><div class="acc-sub">Video institucional + PDF + Reflexión · 40 min</div></div><span class="acc-arr">▼</span></div>
+      <div class="acc-body">
+        <p><strong>Contenido:</strong> Qué transmite el guarda con su presentación personal, tono de voz, postura y vocabulario. La diferencia entre un guardia y un anfitrión de seguridad.</p>
+        <ul>
+          <li>Video YouTube: "Cómo proyectar imagen profesional en seguridad" (15 min)</li>
+          <li>PDF: "Manual de presentación personal AISEG SAS" (incluye fotos de ejemplo correcto e incorrecto)</li>
+          <li>Pregunta de reflexión en Classroom: "Describe en 3 líneas cómo crees que te percibe el usuario cuando llegas a tu puesto."</li>
+        </ul>
+        <div class="info">La pregunta de reflexión activa al guarda y permite al instructor ver el nivel de conciencia inicial del grupo antes de enseñar el contenido técnico.</div>
+      </div>
+    </div>
+    <div class="acc">
+      <div class="acc-h" onclick="tog(this)"><div class="acc-icon">M2</div><div><div class="acc-title">Módulo 2 — Protocolo de saludo y orientación al usuario</div><div class="acc-sub">Video + Presentación + Cuestionario · 45 min</div></div><span class="acc-arr">▼</span></div>
+      <div class="acc-body">
+        <p><strong>Contenido:</strong> El protocolo de los 5 pasos para atender a un usuario: contacto visual, saludo formal, identificación de necesidad, orientación y despedida. Casos según tipo de usuario: adulto mayor, persona con discapacidad, usuario conflictivo.</p>
+        <ul>
+          <li>Presentación Google Slides: "El protocolo de atención en 5 pasos" (con ilustraciones y ejemplos reales)</li>
+          <li>Video de simulación: "Así se hace — así NO se hace" (contraste de casos)</li>
+          <li>Cuestionario de 10 preguntas (calificación automática, 2 intentos permitidos, nota mínima: 70)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc">
+      <div class="acc-h" onclick="tog(this)"><div class="acc-icon">M3</div><div><div class="acc-title">Módulo 3 — Manejo de conflictos y usuarios difíciles</div><div class="acc-sub">Video + Casos reales + Tarea · 50 min</div></div><span class="acc-arr">▼</span></div>
+      <div class="acc-body">
+        <p><strong>Contenido:</strong> Cómo responder ante un usuario agresivo sin escalar el conflicto. Frases que calman y frases que provocan. Cuándo escalar a supervisión. Cómo documentar un incidente de atención.</p>
+        <ul>
+          <li>PDF: "Guía de desactivación de conflictos — 7 técnicas probadas"</li>
+          <li>Tarea práctica: El guarda escribe cómo respondería en un escenario específico (ej: usuario que insiste en entrar sin autorización y se pone agresivo). Entrega en texto o audio de voz en Google Docs.</li>
+          <li>El instructor da retroalimentación individualizada a cada guarda en los comentarios de Classroom.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc">
+      <div class="acc-h" onclick="tog(this)"><div class="acc-icon">M4</div><div><div class="acc-title">Módulo 4 — Evaluación final y certificación</div><div class="acc-sub">Google Forms + Document Studio · 30 min</div></div><span class="acc-arr">▼</span></div>
+      <div class="acc-body">
+        <p><strong>Contenido:</strong> Examen final de 20 preguntas cubriendo los 3 módulos anteriores. Escenarios reales. Una sola oportunidad.</p>
+        <ul>
+          <li>20 preguntas de opción múltiple con escenarios reales de atención al cliente en puestos de seguridad</li>
+          <li>Nota de aprobación: 70/100</li>
+          <li>Al aprobar: Document Studio genera automáticamente el certificado PDF y lo envía al correo del guarda</li>
+          <li>Al reprobar 3 veces: alerta automática al supervisor para programar sesión de refuerzo presencial</li>
+        </ul>
+        <div class="ok"><strong>Si el guarda aprueba:</strong> Certificado en el correo en menos de 1 minuto. Registro en la base de datos. Actualización del expediente laboral digital.</div>
+        <div class="alert-red"><strong>Si el guarda reprueba 3 veces:</strong> Alerta automática por Gmail al supervisor. El guarda no puede presentar el examen nuevamente hasta completar el refuerzo programado.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.5rem;">Paso a paso para crear este curso en Classroom</h3>
+  <div class="phase-block"><span class="pn">01</span><div><h3>Preparación (2 días antes del lanzamiento)</h3></div></div>
+  <div class="step"><div class="sn">1</div><div class="sb"><h4>Crear cuenta o ingresar a classroom.google.com</h4><p>Usar la cuenta institucional de AISEG SAS. Si no existe, crear capacitacion@aiseg-sas.com en Gmail. Ingresar → botón "+" → "Crear clase".</p></div></div>
+  <div class="step"><div class="sn">2</div><div class="sb"><h4>Completar datos del curso</h4><p><strong>Nombre:</strong> Atención al Cliente — Guardas AISEG 2025 · <strong>Sección:</strong> Capacitación Obligatoria · <strong>Asignatura:</strong> Servicio y Protocolo · <strong>Sala:</strong> Virtual — Todas las sedes</p></div></div>
+  <div class="step"><div class="sn">3</div><div class="sb"><h4>Organizar materiales en Google Drive</h4><p>Crear carpeta: "Curso Atención al Cliente 2025" con subcarpetas por módulo. Subir PDFs, presentaciones y links de YouTube a un documento de referencia.</p></div></div>
+  <div class="step"><div class="sn">4</div><div class="sb"><h4>Copiar el código de clase (6 caracteres)</h4><p>El código aparece en la portada del curso. Guardarlo para enviarlo por WhatsApp y correo. Ejemplo: "AT7X9K".</p></div></div>
+
+  <div class="phase-block"><span class="pn">02</span><div><h3>Publicación del contenido (Día 1)</h3></div></div>
+  <div class="step"><div class="sn">5</div><div class="sb"><h4>Crear los 4 temas en "Trabajo en clase"</h4><p>Pestaña "Trabajo en clase" → "Crear" → "Tema". Un tema por módulo. Quedan como secciones visibles para el guarda.</p></div></div>
+  <div class="step"><div class="sn">6</div><div class="sb"><h4>Publicar el Módulo 1: Video + PDF + Pregunta</h4><p>"Crear" → "Material" → adjuntar PDF desde Drive + pegar link de YouTube. Luego "Crear" → "Pregunta" para la reflexión inicial. Publicar ambos.</p></div></div>
+  <div class="step"><div class="sn">7</div><div class="sb"><h4>Publicar el Módulo 2: Presentación + Cuestionario</h4><p>"Crear" → "Material" (Google Slides desde Drive). Luego "Crear" → "Cuestionario de Google Forms" → activar calificación automática → ingresar las 10 preguntas con respuestas correctas marcadas → publicar.</p></div></div>
+  <div class="step"><div class="sn">8</div><div class="sb"><h4>Programar publicación del Módulo 3 (Día 4)</h4><p>"Crear" → "Tarea" (instrucciones del escenario de conflicto) → en vez de "Publicar", seleccionar "Programar" → fecha: 4 días después del lanzamiento. Se publica automáticamente.</p></div></div>
+  <div class="step"><div class="sn">9</div><div class="sb"><h4>Programar el Módulo 4 / Examen final (Día 8)</h4><p>"Crear" → "Cuestionario Google Forms" (20 preguntas, 1 solo intento) → programar publicación para el Día 8. Esto obliga a que los guardas estudien antes de evaluar.</p></div></div>
+
+  <div class="phase-block"><span class="pn">03</span><div><h3>Lanzamiento y gestión (Días 1–14)</h3></div></div>
+  <div class="step"><div class="sn">10</div><div class="sb"><h4>Inscribir a los guardas</h4><p>Pestaña "Personas" → agregar emails de RRHH. Paralelamente enviar el código por WhatsApp Business y por correo Gmail con las instrucciones. Ver próxima sección de notificaciones.</p></div></div>
+  <div class="step"><div class="sn">11</div><div class="sb"><h4>Publicar anuncio oficial en el Tablón</h4><p>Tablón → "Compartir algo con tu clase" → mensaje de bienvenida con plazo, instrucciones y nota mínima. Fijar el anuncio (3 puntos → "Fijar publicación").</p></div></div>
+  <div class="step"><div class="sn">12</div><div class="sb"><h4>Monitorear diariamente en "Calificaciones"</h4><p>Ver quién avanzó, quién reprobó el cuestionario intermedio, quién no ha entrado. Enviar comentarios privados de seguimiento a los rezagados.</p></div></div>
+</div>
+
+<!-- ===== TAB 3: EVALUACIÓN Y CERTIFICADOS ===== -->
+<div class="pane" id="p-eval">
+  <h2>Evaluación con Google Forms + Certificados con Document Studio</h2>
+  <p class="lead">El momento en que el guarda completa su formación y recibe el reconocimiento oficial. Todo ocurre automáticamente — sin que el instructor tenga que hacer nada manualmente.</p>
+
+  <h3>La prueba sencilla post-capacitación</h3>
+  <div class="card card-g">
+    <p style="font-size:.9rem;color:var(--muted);">Después de completar los módulos, el guarda accede a un cuestionario de Google Forms de <strong>15 a 20 preguntas de opción múltiple</strong>, diseñadas para ser claras y directas. No es un examen trampa — evalúa si aprendió lo esencial. Tiempo estimado: 20 minutos.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-c">
+      <h3>Configuración del Forms</h3>
+      <ul style="font-size:.87rem;color:var(--muted);padding-left:1rem;margin-top:.4rem;">
+        <li>Tipo: cuestionario con calificación automática</li>
+        <li>Intentos: máximo 3 (configurado en Apps Script)</li>
+        <li>Nota mínima de aprobación: 70/100</li>
+        <li>Retroalimentación: el guarda ve cuáles preguntas falló</li>
+        <li>Recopilación: el Forms registra nombre, cédula, nota, fecha y hora</li>
+        <li>Confirmación: mensaje de felicitación o de aliento según resultado</li>
+      </ul>
+    </div>
+    <div class="card card-gr">
+      <h3>Qué pasa al enviar</h3>
+      <ul style="font-size:.87rem;color:var(--muted);padding-left:1rem;margin-top:.4rem;">
+        <li>La respuesta se registra en Google Sheets instantáneamente</li>
+        <li>Una fórmula calcula si la nota ≥ 70</li>
+        <li>Si sí: Document Studio activa la generación del certificado</li>
+        <li>Si no: se registra el intento y se actualiza el contador de fallos</li>
+        <li>Si llega a 3 fallos: Apps Script envía alerta al supervisor</li>
+        <li>El dashboard se actualiza automáticamente con el nuevo dato</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1rem;">Sistema de alerta por fallos repetidos</h3>
+  <div class="alert-red"><strong>Regla de 3 fallos:</strong> Si un guarda reprueba el examen 3 veces consecutivas, el sistema genera automáticamente una alerta al supervisor vía Gmail con el nombre del guarda, el tema, las notas obtenidas y la recomendación de programar refuerzo. El guarda queda bloqueado del examen hasta que complete el refuerzo.</div>
+  <div class="tbl" style="margin-top:1rem;">
+    <table>
+      <tr><th>Intento</th><th>Acción automática del sistema</th><th>Quién se entera</th></tr>
+      <tr><td>1er fallo</td><td>Registro en Sheets. Mensaje de aliento al guarda por Gmail.</td><td>Guarda</td></tr>
+      <tr><td>2do fallo</td><td>Registro en Sheets. Aviso al guarda con link a material de refuerzo.</td><td>Guarda</td></tr>
+      <tr><td>3er fallo 🚨</td><td>Alerta urgente al supervisor + bloqueo del examen + registro en expediente.</td><td>Guarda + Supervisor + RRHH</td></tr>
+      <tr><td>Refuerzo completado</td><td>Supervisor desbloquea el examen. Se registra la sesión de refuerzo.</td><td>Instructor + Supervisor</td></tr>
+      <tr><td>Aprobación</td><td>Certificado automático. Expediente actualizado. Dashboard actualizado.</td><td>Guarda + RRHH + Dirección</td></tr>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.5rem;">El certificado — generado por Document Studio</h3>
+  <div class="cert-mock">
+    <div class="cert-shield">🛡️</div>
+    <div class="cert-title">CERTIFICADO DE CAPACITACIÓN</div>
+    <div class="cert-sub">AISEG SAS · Sistema de Formación Digital</div>
+    <div class="cert-name">Juan Carlos Morales Rodríguez</div>
+    <p style="font-size:.85rem;color:rgba(255,255,255,0.6);margin:.4rem 0;">Ha completado y aprobado satisfactoriamente el curso:</p>
+    <p style="font-size:1rem;color:var(--gold-light);font-weight:600;font-family:'Rajdhani',sans-serif;">"Atención al Cliente en Seguridad Privada"</p>
+    <div class="cert-details">
+      <div class="cert-d"><b>92 / 100</b>Calificación</div>
+      <div class="cert-d"><b>Abr 2025</b>Fecha</div>
+      <div class="cert-d"><b>CERT-2025-0847</b>N° Certificado</div>
+      <div class="cert-d"><b>[QR]</b>Verificación</div>
+    </div>
+  </div>
+  <div class="info" style="margin-top:.5rem;">Este certificado es generado automáticamente por Document Studio en menos de 30 segundos tras la aprobación. Se envía al correo del guarda y se archiva en Google Drive en la carpeta de su expediente laboral.</div>
+
+  <h3 style="margin-top:1.5rem;">Cómo configurar Document Studio (paso a paso)</h3>
+  <div class="step"><div class="sn">1</div><div class="sb"><h4>Instalar Document Studio</h4><p>Ir a Google Workspace Marketplace → buscar "Document Studio" → instalar en la cuenta del instructor. Es gratuito hasta 200 documentos/mes.</p></div></div>
+  <div class="step"><div class="sn">2</div><div class="sb"><h4>Crear la plantilla del certificado en Google Slides</h4><p>Diseñar la plantilla con el logo de AISEG SAS. Usar marcadores: {{Nombre_Guarda}}, {{Curso}}, {{Nota}}, {{Fecha}}, {{N_Certificado}}. Estos se reemplazan automáticamente.</p></div></div>
+  <div class="step"><div class="sn">3</div><div class="sb"><h4>Conectar Document Studio al Google Sheets de respuestas</h4><p>Abrir el Sheets de respuestas del Forms → Extensiones → Document Studio → Nuevo flujo de trabajo → seleccionar la plantilla de Slides → mapear las columnas del Sheets con los marcadores de la plantilla.</p></div></div>
+  <div class="step"><div class="sn">4</div><div class="sb"><h4>Configurar el disparador condicional</h4><p>En el flujo de trabajo, añadir condición: "Solo generar certificado si la columna Nota ≥ 70". Seleccionar formato de salida: PDF. Seleccionar destino: carpeta de Drive "Certificados 2025".</p></div></div>
+  <div class="step"><div class="sn">5</div><div class="sb"><h4>Activar el envío por email</h4><p>En el mismo flujo de trabajo, activar "Enviar por correo" → destinatario: la columna de Gmail del guarda → asunto: "Tu certificado de capacitación — AISEG SAS" → adjuntar el PDF generado. ¡Listo!</p></div></div>
+</div>
+
+<!-- ===== TAB 4: NOTIFICACIONES ===== -->
+<div class="pane" id="p-notif">
+  <h2>Sistema de notificaciones: WhatsApp + Gmail</h2>
+  <p class="lead">El guarda no tiene que buscar la capacitación — la capacitación llega a él. En el canal correcto, en el momento correcto, respetando siempre su tiempo privado.</p>
+
+  <div class="dark">
+    <h3>Principio fundamental de las notificaciones</h3>
+    <p>AISEG SAS establece ventanas de comunicación con sus guardas que respetan el derecho a la desconexión digital. Ninguna notificación de capacitación se envía fuera del horario autorizado por la empresa, independientemente del turno del guarda. El guarda siempre puede ver su progreso y pendientes desde la app de Classroom sin necesidad de esperar una notificación.</p>
+  </div>
+
+  <h3>Horario de notificaciones autorizado</h3>
+  <div class="tbl" style="margin-top:.75rem;">
+    <table>
+      <tr><th>Tipo de mensaje</th><th>Canal</th><th>Horario permitido</th><th>Frecuencia</th></tr>
+      <tr><td>Bienvenida al curso</td><td>Gmail + WhatsApp</td><td>Lunes a Viernes 7:00–8:00 AM</td><td>Una sola vez</td></tr>
+      <tr><td>Recordatorio de módulo pendiente</td><td>WhatsApp</td><td>Lunes y Miércoles 12:00–1:00 PM</td><td>Máximo 2 veces por semana</td></tr>
+      <tr><td>Aviso de fecha límite (5 días antes)</td><td>Gmail + WhatsApp</td><td>Viernes 6:00–7:00 PM</td><td>Una vez</td></tr>
+      <tr><td>Alerta de examen disponible</td><td>Gmail + WhatsApp</td><td>Lunes 7:00 AM</td><td>Una vez al publicar</td></tr>
+      <tr><td>Resultado de evaluación</td><td>Gmail (automático)</td><td>Inmediato al enviar Forms</td><td>Automático</td></tr>
+      <tr><td>Entrega de certificado</td><td>Gmail (automático)</td><td>Inmediato al aprobar</td><td>Automático</td></tr>
+      <tr><td>Alerta de refuerzo (3 fallos)</td><td>Gmail al supervisor</td><td>Inmediato</td><td>Una vez por ciclo</td></tr>
+    </table>
+  </div>
+  <div class="warn">Los mensajes de WhatsApp y Gmail automáticos fuera del horario permitido deben estar bloqueados en la configuración del bot. AISEG SAS respeta la Ley 2191 de 2022 — Derecho a la Desconexión Digital en Colombia.</div>
+
+  <h3 style="margin-top:1.5rem;">Mensajes modelo listos para usar</h3>
+  <div class="notif-card nc-wa">
+    <div class="notif-icon">💬</div>
+    <div class="notif-body">
+      <h4>WhatsApp — Bienvenida al curso</h4>
+      <div class="code" style="margin-top:.5rem;">🛡️ *AISEG SAS — Capacitación Digital*
+
+Hola {{Nombre}}, 
+
+Tienes disponible tu nuevo curso:
+📚 *Atención al Cliente en Seguridad Privada*
+
+✅ Accede desde tu celular:
+1. Descarga *Google Classroom* (Play Store / App Store)
+2. Inicia sesión con tu Gmail
+3. Toca "+" → "Unirse a clase" → código: *AT7X9K*
+
+⏰ Plazo: 14 días | Nota mínima: 70/100
+
+¿Tienes dudas? Responde este mensaje.</div>
+      <div class="time-badge">📅 Lunes 7:00 – 8:00 AM</div>
+    </div>
+  </div>
+
+  <div class="notif-card nc-wa" style="margin-top:.75rem;">
+    <div class="notif-icon">💬</div>
+    <div class="notif-body">
+      <h4>WhatsApp — Recordatorio de módulo pendiente</h4>
+      <div class="code">🔔 *Recordatorio AISEG SAS*
+
+Hola {{Nombre}}, aún tienes pendiente:
+📌 Módulo {{Modulo_Pendiente}}
+
+Te quedan {{Dias_Restantes}} días para completarlo.
+
+👉 Entra a tu curso en Classroom y continúa donde lo dejaste. ¡Tú puedes!</div>
+      <div class="time-badge">📅 Lunes y Miércoles 12:00 – 1:00 PM</div>
+    </div>
+  </div>
+
+  <div class="notif-card nc-gm" style="margin-top:.75rem;">
+    <div class="notif-icon">📧</div>
+    <div class="notif-body">
+      <h4>Gmail — Alerta de examen disponible</h4>
+      <div class="code">Asunto: ¡Tu examen final ya está disponible! — AISEG SAS
+
+Hola {{Nombre}},
+
+El examen final del curso "Atención al Cliente" ya está 
+disponible en Google Classroom.
+
+📋 20 preguntas | 1 solo intento | Nota mínima: 70/100
+⏰ Plazo de entrega: {{Fecha_Limite}}
+
+Accede aquí: [Link directo al curso]
+
+Recuerda repasar los materiales antes de presentar.
+¡Mucho éxito!
+
+Equipo de Formación — AISEG SAS</div>
+      <div class="time-badge">📅 Lunes 7:00 AM — publicación automática</div>
+    </div>
+  </div>
+
+  <div class="notif-card nc-gm" style="margin-top:.75rem;">
+    <div class="notif-icon">📜</div>
+    <div class="notif-body">
+      <h4>Gmail — Entrega de certificado (automático)</h4>
+      <div class="code">Asunto: 🏆 Tu certificado de capacitación — AISEG SAS
+
+Felicitaciones, {{Nombre}}!
+
+Has aprobado el curso con una nota de {{Nota}}/100.
+
+Adjunto encuentras tu certificado oficial en PDF.
+Este documento hace parte de tu expediente laboral 
+en AISEG SAS y puede ser verificado con el código QR.
+
+N° Certificado: CERT-{{Año}}-{{Consecutivo}}
+
+¡Sigue así. Conocimiento que protege. Tecnología que no falla!
+
+Equipo de Formación — AISEG SAS</div>
+      <div class="time-badge">⚡ Automático — segundos después de aprobar</div>
+    </div>
+  </div>
+
+  <div class="notif-card nc-al" style="margin-top:.75rem;">
+    <div class="notif-icon">🚨</div>
+    <div class="notif-body">
+      <h4>Gmail — Alerta al supervisor (3 fallos)</h4>
+      <div class="code">Asunto: 🚨 Alerta de refuerzo — {{Nombre_Guarda}}
+
+Hola {{Supervisor}},
+
+El guarda {{Nombre_Guarda}} (Cédula: {{Cedula}}) ha reprobado 
+el examen del curso "{{Nombre_Curso}}" 3 veces consecutivas.
+
+📊 Intentos: Intento 1: {{Nota1}} | Intento 2: {{Nota2}} | Intento 3: {{Nota3}}
+📌 Módulo con más errores: {{Modulo_Critico}}
+
+⚠️ El acceso al examen ha sido bloqueado automáticamente.
+
+Se recomienda programar una sesión de refuerzo en el tema:
+{{Modulo_Critico}}
+
+Una vez completada la sesión, ingresa a Classroom para 
+habilitar nuevamente el examen.
+
+— Sistema de Formación AISEG SAS</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.5rem;">Lo que el guarda ve en su app</h3>
+  <div class="grid2">
+    <div class="card card-c">
+      <h3>Panel de cursos</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.4rem;">El guarda abre Google Classroom y ve todos sus cursos. Cada uno muestra: nombre del curso, cuántas tareas pendientes tiene y una barra de progreso. Un punto rojo indica tarea vencida; un punto verde indica completada.</p>
+    </div>
+    <div class="card card-gr">
+      <h3>Vista de progreso personal</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.4rem;">Dentro de cada curso, el guarda ve el listado de módulos completados (✅) vs. pendientes (⬜). Puede ver su nota en cada cuestionario y cuántos intentos le quedan antes de bloqueo.</p>
+    </div>
+    <div class="card card-g">
+      <h3>Notificaciones push en el celular</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.4rem;">Google Classroom envía notificaciones push automáticas cuando el instructor publica nuevo contenido. El guarda ve: "Nuevo material disponible en [Nombre del Curso]". Sin WhatsApp adicional si el guarda tiene la app.</p>
+    </div>
+    <div class="card card-p">
+      <h3>Historial de capacitaciones</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.4rem;">En la sección "Clases" del guarda aparecen todos los cursos en los que ha participado, activos y archivados, con sus calificaciones y los materiales disponibles indefinidamente para consultar.</p>
+    </div>
+  </div>
+
+  <h3>Cómo implementar WhatsApp con horarios controlados</h3>
+  <div class="step"><div class="sn">1</div><div class="sb"><h4>Opción básica: WhatsApp Business manual (sin costo)</h4><p>El instructor tiene una cuenta de WhatsApp Business de AISEG SAS. Crea el grupo del curso. Envía los mensajes manualmente dentro del horario autorizado. Los mensajes del grupo están silenciados para no interrumpir.</p></div></div>
+  <div class="step"><div class="sn">2</div><div class="sb"><h4>Opción intermedia: Google Apps Script + WhatsApp API</h4><p>Un script de Google Sheets envía mensajes automáticamente solo dentro de las ventanas de tiempo definidas. Si la hora actual está fuera del horario, el mensaje queda en cola y se envía al siguiente horario permitido.</p></div></div>
+  <div class="step"><div class="sn">3</div><div class="sb"><h4>Opción avanzada: Zapier / Make + WhatsApp Business API</h4><p>Zapier conecta Google Sheets con la API de WhatsApp Business. Los mensajes se personalizan con el nombre del guarda, el módulo pendiente y la nota. Se pueden programar en horarios exactos definidos por RRHH.</p></div></div>
+  <div class="info">Para la mayoría de empresas de seguridad privada en Colombia, la opción básica (WhatsApp Business + grupo de curso) es suficiente, económica y muy efectiva. La empresa define en la política interna los horarios de comunicación digital.</div>
+</div>
+
+<!-- ===== TAB 5: DASHBOARD ===== -->
+<div class="pane" id="p-dash">
+  <h2>Dashboard, Base de Datos y Expediente Laboral</h2>
+  <p class="lead">Toda la información del sistema de capacitación se centraliza en Google Sheets y se visualiza en Looker Studio. La dirección ve en tiempo real qué guarda está formado, cuál está en alerta y qué tan sano está el cumplimiento de la empresa.</p>
+
+  <div class="db-mock">
+    <div class="db-header">
+      <div class="db-title">Dashboard de Capacitaciones — AISEG SAS</div>
+      <div class="db-badge">● EN VIVO</div>
+    </div>
+    <div class="db-stats">
+      <div class="db-stat"><div class="val">87%</div><div class="lbl">Completitud</div></div>
+      <div class="db-stat"><div class="val">142</div><div class="lbl">Guardas activos</div></div>
+      <div class="db-stat"><div class="val">128</div><div class="lbl">Certificados emitidos</div></div>
+      <div class="db-stat"><div class="val">7</div><div class="lbl">En alerta (3 fallos)</div></div>
+      <div class="db-stat"><div class="val">78/100</div><div class="lbl">Nota promedio</div></div>
+      <div class="db-stat"><div class="val">14</div><div class="lbl">Días al cierre</div></div>
+    </div>
+    <div class="db-bar-wrap"><div class="db-bar-label"><span>Atención al Cliente</span><span>89%</span></div><div class="db-bar"><div class="db-bar-fill" style="width:89%;background:#22C55E;"></div></div></div>
+    <div class="db-bar-wrap"><div class="db-bar-label"><span>Radio de Comunicaciones</span><span>74%</span></div><div class="db-bar"><div class="db-bar-fill" style="width:74%;background:#E8B84B;"></div></div></div>
+    <div class="db-bar-wrap"><div class="db-bar-label"><span>Primeros Auxilios</span><span>61%</span></div><div class="db-bar"><div class="db-bar-fill" style="width:61%;background:#F87171;"></div></div></div>
+    <div class="db-bar-wrap"><div class="db-bar-label"><span>Protocolos de Emergencia</span><span>95%</span></div><div class="db-bar"><div class="db-bar-fill" style="width:95%;background:#22C55E;"></div></div></div>
+  </div>
+
+  <h3>La base de datos en Google Sheets</h3>
+  <p class="lead" style="margin-bottom:.75rem;">Google Sheets es la columna vertebral del sistema. Cada fila es un guarda; cada columna, un dato relevante para el seguimiento y la auditoría.</p>
+  <div class="tbl">
+    <table>
+      <tr><th>Campo en Sheets</th><th>Fuente</th><th>Para qué sirve</th></tr>
+      <tr><td>Nombre completo</td><td>Forms (el guarda escribe)</td><td>Identificación en reportes y certificados</td></tr>
+      <tr><td>Cédula</td><td>Forms</td><td>Clave única en el expediente laboral</td></tr>
+      <tr><td>Correo Gmail</td><td>Forms / Classroom</td><td>Envío de certificado y notificaciones</td></tr>
+      <tr><td>Sede / Puesto</td><td>Forms</td><td>Filtros por sede en el dashboard</td></tr>
+      <tr><td>Nombre del curso</td><td>Automático desde Forms</td><td>Cruce con catálogo de capacitaciones</td></tr>
+      <tr><td>Fecha de presentación</td><td>Automático (timestamp)</td><td>Control de plazos y auditorías</td></tr>
+      <tr><td>Nota obtenida</td><td>Forms (calificación automática)</td><td>Disparador de certificado y alertas</td></tr>
+      <tr><td>N° de intentos</td><td>Fórmula COUNTIF</td><td>Activa alerta al llegar a 3</td></tr>
+      <tr><td>Estado</td><td>Fórmula condicional</td><td>Aprobado / Reprobado / En alerta / Pendiente refuerzo</td></tr>
+      <tr><td>N° de certificado</td><td>Document Studio (automático)</td><td>Número único para verificación QR</td></tr>
+      <tr><td>Link al certificado PDF</td><td>Document Studio (automático)</td><td>Acceso directo para RRHH y auditorías</td></tr>
+      <tr><td>Sesión de refuerzo</td><td>Manual por supervisor</td><td>Registro de la intervención pedagógica</td></tr>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.5rem;">El dashboard en Looker Studio</h3>
+  <div class="grid2">
+    <div class="card card-c">
+      <h3>Vista de la Dirección</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.4rem;">Porcentaje global de cumplimiento. Cursos con menor avance. Guardas en alerta. Tendencia de certificaciones por mes. Mapa de cobertura por sede. Todo en una pantalla, actualizado en tiempo real.</p>
+    </div>
+    <div class="card card-g">
+      <h3>Vista de RRHH</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.4rem;">Listado por guarda con estado de cada capacitación. Filtro por sede, turno o cargo. Guardas que necesitan refuerzo. Historial de todos los cursos completados. Exportable a PDF para auditorías.</p>
+    </div>
+    <div class="card card-gr">
+      <h3>Vista del Supervisor de Capacitación</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.4rem;">Guardas que no han iniciado el curso. Notas promedio por módulo. Preguntas con mayor índice de error. Lista de guardas en alerta por 3 fallos. Indicador de días al cierre del período.</p>
+    </div>
+    <div class="card card-p">
+      <h3>Vista del Guarda (desde Classroom)</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.4rem;">Sus propios cursos, estados y calificaciones. Certificados disponibles para descargar. Módulos completados y pendientes. No ve datos de otros compañeros. Su expediente es privado.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1rem;">Expediente laboral digital del guarda</h3>
+  <div class="dark">
+    <h3>Qué contiene el expediente digital en Drive</h3>
+    <ul>
+      <li>Carpeta raíz: "Expedientes Laborales / [Nombre del Guarda] / [Cédula]"</li>
+      <li>Subcarpeta "Capacitaciones": un PDF por cada curso aprobado con su certificado</li>
+      <li>Subcarpeta "Evaluaciones": respuestas del Forms exportadas en PDF por curso</li>
+      <li>Subcarpeta "Refuerzos": registro de sesiones de refuerzo con fecha, tema y firma del supervisor</li>
+      <li>Hoja de resumen en Sheets: todos los cursos, notas, fechas y estado de certificación del guarda</li>
+    </ul>
+  </div>
+  <div class="ok">Este expediente digital reemplaza y supera al archivo físico: está disponible 24/7, no se puede deteriorar, se actualiza automáticamente y cualquier persona autorizada puede acceder desde cualquier lugar.</div>
+
+  <h3 style="margin-top:1rem;">Métricas clave para auditorías de la Supervigilancia</h3>
+  <div class="met-grid">
+    <div class="met m1"><div class="mv">100%</div><div class="ml">Trazabilidad</div><div class="ms">Cada acción tiene fecha y hora</div></div>
+    <div class="met m2"><div class="mv">QR</div><div class="ml">Certificados verificables</div><div class="ms">Código único por documento</div></div>
+    <div class="met m3"><div class="mv">≤30s</div><div class="ml">Generación de cert.</div><div class="ms">Automático al aprobar</div></div>
+    <div class="met m4"><div class="mv">3x</div><div class="ml">Regla de fallos</div><div class="ms">Alerta + bloqueo automático</div></div>
+    <div class="met m5"><div class="mv">0 $</div><div class="ml">Costo plataforma</div><div class="ms">100% ecosistema Google</div></div>
+    <div class="met m6"><div class="mv">∞</div><div class="ml">Almacenamiento</div><div class="ms">Drive sin límite por guarda</div></div>
+  </div>
+</div>
+
+<!-- ===== TAB 6: LÍNEA DE TIEMPO ===== -->
+<div class="pane" id="p-timeline">
+  <h2>Línea de tiempo — Implementación completa</h2>
+  <p class="lead">Desde el primer día de configuración hasta la entrega de certificados y la generación del primer reporte para la dirección. 6 semanas de implementación ordenada.</p>
+
+  <div class="grid2" style="margin-bottom:1.5rem;">
+    <div class="card card-g">
+      <h3>Fase de configuración</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.3rem;">Semanas 1–2: Instalación, configuración de plataformas, diseño de contenidos y pruebas internas antes del lanzamiento.</p>
+    </div>
+    <div class="card card-c">
+      <h3>Fase de formación</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.3rem;">Semanas 3–4: Los guardas completan los módulos, presentan evaluaciones y reciben certificados automáticos.</p>
+    </div>
+    <div class="card card-gr">
+      <h3>Fase de cierre y reporte</h3>
+      <p style="font-size:.87rem;color:var(--muted);margin-top:.3rem;">Semanas 5–6: Seguimiento de rezagados, refuerzos, exportación del reporte oficial y presentación a la dirección.</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-week">SEMANA 1 — Días 1 al 7</div>
+      <h4>Configuración del ecosistema completo</h4>
+      <p>Crear cuenta institucional Gmail. Configurar Google Classroom (curso, temas, portada). Instalar Document Studio. Crear plantilla del certificado en Google Slides con logo de AISEG SAS. Diseñar el Sheets de base de datos. Configurar Looker Studio con los conectores a Sheets.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot cyan"></div>
+      <div class="tl-week">SEMANA 2 — Días 8 al 14</div>
+      <h4>Creación y carga de contenidos</h4>
+      <p>Subir todos los materiales a Google Drive (PDFs, presentaciones, videos). Crear los 4 módulos en Classroom con sus materiales. Crear los cuestionarios de Forms con calificación automática. Programar las fechas de publicación de Módulos 3 y 4. Hacer prueba piloto con 2 o 3 guardas voluntarios. Corregir errores detectados.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot green"></div>
+      <div class="tl-week">SEMANA 3 — Días 15 al 21 · LANZAMIENTO</div>
+      <h4>Inscripción y lanzamiento oficial</h4>
+      <p>Recolectar correos Gmail de todos los guardas (RRHH). Inscribir a los guardas en Classroom. Enviar WhatsApp de bienvenida el Lunes 7:00 AM (dentro del horario autorizado). Publicar anuncio oficial en el Tablón. Módulos 1 y 2 disponibles desde el primer día. Monitorear quién ingresa y comienza.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-week">SEMANA 4 — Días 22 al 28</div>
+      <h4>Módulos 3 y 4 — Evaluación y primeros certificados</h4>
+      <p>Módulo 3 se publica automáticamente (estaba programado). Primeros guardas completan todos los módulos. Presentan el examen final. Los que aprueban reciben certificado en el correo en segundos. Los que fallan reciben mensaje de aliento y reintento. Los que fallan 2 veces reciben material de refuerzo adicional. El Dashboard empieza a mostrar datos reales.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot red"></div>
+      <div class="tl-week">SEMANA 5 — Días 29 al 35</div>
+      <h4>Seguimiento, alertas y refuerzos</h4>
+      <p>El supervisor revisa el Dashboard: ¿quién tiene 3 fallos? ¿quién no ha iniciado? Gestionar alertas automáticas recibidas por Gmail. Programar sesiones de refuerzo presencial o por Meet para los guardas en alerta. Enviar recordatorio de fecha límite por WhatsApp el Viernes 6:00 PM. Calificar manualmente las tareas prácticas del Módulo 3.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot purple"></div>
+      <div class="tl-week">SEMANA 6 — Días 36 al 42 · CIERRE</div>
+      <h4>Cierre, reporte oficial y archivo</h4>
+      <p>Fecha límite del curso. Exportar reporte de calificaciones de Classroom a Google Sheets. Generar el PDF del reporte consolidado desde Looker Studio. Enviar el reporte a la dirección por Gmail. Archivar el curso en Classroom (queda guardado pero inactivo). Actualizar el expediente digital de cada guarda en Drive. Planear el siguiente ciclo de capacitación.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot green"></div>
+      <div class="tl-week">SEMANA 7+ — Ciclo continuo</div>
+      <h4>Reutilización y mejora continua</h4>
+      <p>El mismo curso se reutiliza para nuevos guardas (solo compartir el código nuevamente). Los cursos se actualizan una vez al año con contenido fresco. El Dashboard acumula data histórica para métricas de largo plazo. La empresa tiene un sistema vivo de formación que crece con ella.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.5rem;">Resumen ejecutivo del sistema</h3>
+  <div class="dark">
+    <h3>Lo que AISEG SAS logra con este sistema</h3>
+    <ul>
+      <li><strong style="color:#fff;">Cumplimiento legal garantizado:</strong> evidencia digital, automática y verificable para la Supervigilancia en cualquier auditoría.</li>
+      <li><strong style="color:#fff;">Eficiencia operacional:</strong> el instructor configura el curso una vez — el sistema opera solo los siguientes 6 semanas y en todos los ciclos futuros.</li>
+      <li><strong style="color:#fff;">Calidad del aprendizaje:</strong> los guardas que fallan 3 veces reciben refuerzo — nadie queda sin formación real.</li>
+      <li><strong style="color:#fff;">Imagen corporativa:</strong> certificados profesionales con logo de AISEG SAS que el guarda puede mostrar en su hoja de vida.</li>
+      <li><strong style="color:#fff;">Datos para la dirección:</strong> un dashboard en tiempo real reemplaza los informes manuales mensuales.</li>
+      <li><strong style="color:#fff;">Inversión en tecnología:</strong> $0 en plataformas. Todo el ecosistema corre sobre Google Workspace, que la mayoría ya tiene.</li>
+      <li><strong style="color:#fff;">Respeto al guarda:</strong> aprende a su ritmo, en su celular, en sus momentos libres, con notificaciones en horarios autorizados.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:1rem;">Checklist de implementación</h3>
+  <div class="tbl">
+    <table>
+      <tr><th>Tarea</th><th>Plataforma</th><th>Semana</th><th>Responsable</th></tr>
+      <tr><td>Crear cuenta institucional Gmail</td><td>Gmail</td><td>1</td><td>RRHH / TI</td></tr>
+      <tr><td>Crear y configurar el curso en Classroom</td><td>Classroom</td><td>1</td><td>Instructor</td></tr>
+      <tr><td>Instalar Document Studio</td><td>Google Workspace Marketplace</td><td>1</td><td>Instructor / TI</td></tr>
+      <tr><td>Diseñar plantilla de certificado</td><td>Google Slides</td><td>1</td><td>Diseño / Instructor</td></tr>
+      <tr><td>Configurar Sheets base de datos</td><td>Google Sheets</td><td>1</td><td>Instructor</td></tr>
+      <tr><td>Conectar Looker Studio al Sheets</td><td>Looker Studio</td><td>1</td><td>Instructor / TI</td></tr>
+      <tr><td>Subir materiales a Drive</td><td>Google Drive</td><td>2</td><td>Instructor</td></tr>
+      <tr><td>Crear módulos y formularios</td><td>Classroom + Forms</td><td>2</td><td>Instructor</td></tr>
+      <tr><td>Configurar alerta de 3 fallos en Apps Script</td><td>Google Apps Script</td><td>2</td><td>TI / Instructor</td></tr>
+      <tr><td>Prueba piloto con 3 guardas</td><td>Todas las plataformas</td><td>2</td><td>Instructor</td></tr>
+      <tr><td>Lanzamiento oficial</td><td>Classroom + WhatsApp + Gmail</td><td>3</td><td>Instructor + RRHH</td></tr>
+      <tr><td>Seguimiento y gestión de alertas</td><td>Sheets + Dashboard</td><td>4–5</td><td>Supervisor</td></tr>
+      <tr><td>Reporte final a la dirección</td><td>Looker Studio + Gmail</td><td>6</td><td>Instructor + Dirección</td></tr>
+    </table>
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<div class="ft">
+  <strong>AISEG SAS</strong> · Sistema de Formación Digital 360° · Conocimiento que protege. Tecnología que no falla. · 2025
+</div>
+
+<script>
+function go(id,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function tog(h){
+  const b=h.nextElementSibling,a=h.querySelector('.acc-arr'),o=b.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.acc-arr').forEach(x=>x.style.transform='rotate(0deg)');
+  if(!o){b.classList.add('open');a.style.transform='rotate(180deg)';}
+}
+// animate dashboard bars on load
+setTimeout(()=>{
+  document.querySelectorAll('.db-bar-fill').forEach(b=>{
+    const w=b.style.width;b.style.width='0';
+    setTimeout(()=>b.style.width=w,200);
+  });
+},400);
+</script>
+<!-- SISTEMA DE CONTROL DE ACCESO - NO ELIMINAR -->
+<style>
+#access-overlay{position:fixed;inset:0;background:#0a0f1e;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;}
+#access-box{background:#1a2035;border:1px solid #2a3a6e;border-radius:16px;padding:40px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+#access-box h2{color:#fff;margin:0 0 8px;font-size:1.4rem;}
+#access-box p{color:#8899bb;margin:0 0 24px;font-size:.9rem;}
+#access-box input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:8px;border:1px solid #2a3a6e;background:#0d1428;color:#fff;font-size:1rem;margin-bottom:12px;outline:none;}
+#access-box input:focus{border-color:#4a7aff;}
+#access-box button{width:100%;padding:12px;border-radius:8px;border:none;background:linear-gradient(135deg,#4a7aff,#7c4aff);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;}
+#access-box button:hover{opacity:.9;}
+#access-err{color:#ff6b6b;font-size:.85rem;margin-top:8px;min-height:20px;}
+#blocked-overlay{position:fixed;inset:0;background:#0a0f1e;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;}
+#blocked-box{background:#1a2035;border:1px solid #6e2a2a;border-radius:16px;padding:40px;max-width:400px;width:90%;text-align:center;}
+#blocked-box h2{color:#ff6b6b;margin:0 0 12px;}
+#blocked-box p{color:#8899bb;margin:0;}
+</style>
+<div id="blocked-overlay" style="display:none">
+  <div id="blocked-box">
+    <div style="font-size:3rem;margin-bottom:16px">&#x1F512;</div>
+    <h2>Contenido No Disponible</h2>
+    <p>Este recurso ha sido temporalmente bloqueado por el administrador.</p>
+  </div>
+</div>
+<div id="access-overlay" style="display:none">
+  <div id="access-box">
+    <div style="font-size:3rem;margin-bottom:16px">&#x1F510;</div>
+    <h2>Acceso Protegido</h2>
+    <p>Ingresa la clave para ver este contenido</p>
+    <input type="password" id="access-input" placeholder="Contrasena de acceso" onkeydown="if(event.key===String.fromCharCode(13))checkAccess()">
+    <button onclick="checkAccess()">Ingresar</button>
+    <div id="access-err"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var CONFIG={bloqueado:false,requierePassword:false,password:"aiseg2025"};
+  var SESSION_KEY="aiseg_access_"+window.location.pathname;
+  function init(){
+    if(CONFIG.bloqueado){document.getElementById("blocked-overlay").style.display="flex";document.body.style.overflow="hidden";return;}
+    if(CONFIG.requierePassword){var ok=sessionStorage.getItem(SESSION_KEY);if(!ok){document.getElementById("access-overlay").style.display="flex";document.body.style.overflow="hidden";setTimeout(function(){document.getElementById("access-input").focus();},100);}}
+  }
+  window.checkAccess=function(){var val=document.getElementById("access-input").value;if(val===CONFIG.password){sessionStorage.setItem(SESSION_KEY,"1");document.getElementById("access-overlay").style.display="none";document.body.style.overflow="";}else{document.getElementById("access-err").textContent="Contrasena incorrecta. Intentalo de nuevo.";document.getElementById("access-input").value="";document.getElementById("access-input").focus();}};
+  init();
+})();
+</script>
+<!-- FIN SISTEMA DE CONTROL DE ACCESO -->
+</body>
+</html>

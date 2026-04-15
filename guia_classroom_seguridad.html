@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Google Classroom — Seguridad Privada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#0A0F1E;--steel:#0F2847;--mid:#1E3A5F;
+  --gold:#F0A500;--gold2:#FFF3D0;
+  --cyan:#00D4E8;--cyan2:#E0FBFF;
+  --lime:#39D353;--lime2:#E6FFF0;
+  --red:#FF3B3B;--red2:#FFF0F0;
+  --bg:#F4F7FB;--card:#FFFFFF;--border:#DDE4EF;
+  --txt:#0A0F1E;--muted:#5A6A85;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;}
+.hero{background:var(--ink);color:#fff;padding:0;overflow:hidden;position:relative;}
+.hero-inner{display:grid;grid-template-columns:1fr auto;align-items:center;padding:2.5rem 2rem 2rem;gap:1rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,232,0.12);border:1px solid rgba(0,212,232,0.25);border-radius:6px;padding:5px 12px;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:1rem;}
+.hero-badge .blink{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.hero h1{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.05;margin-bottom:0.6rem;}
+.hero h1 .accent{color:var(--cyan);}
+.hero h1 .gold{color:var(--gold);}
+.tagline{font-size:0.92rem;color:rgba(255,255,255,0.55);max-width:560px;line-height:1.65;margin-bottom:1.5rem;}
+.tagline strong{color:rgba(255,255,255,0.85);font-weight:500;}
+.stats-row{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-n{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.8rem;color:var(--gold);line-height:1;}
+.stat-l{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.4);margin-top:3px;}
+.shield-wrap{display:flex;align-items:center;justify-content:center;padding:1.5rem 0 1.5rem 1rem;}
+.shield{width:100px;height:115px;}
+.tabs-wrap{background:var(--steel);padding:0 1rem;overflow-x:auto;scrollbar-width:none;display:flex;gap:2px;}
+.tabs-wrap::-webkit-scrollbar{display:none;}
+.tab-btn{flex:none;display:flex;align-items:center;gap:6px;padding:0.9rem 1.1rem;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);background:transparent;border:none;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;white-space:nowrap;}
+.tab-btn:hover{color:rgba(255,255,255,0.85);}
+.tab-btn.on{color:var(--cyan);border-bottom-color:var(--cyan);}
+.main{padding:1.75rem 1.5rem;max-width:900px;margin:0 auto;}
+.pane{display:none;animation:fadeIn 0.25s ease;}
+.pane.on{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+h2{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.75rem;color:var(--steel);margin-bottom:0.3rem;}
+h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;color:var(--mid);margin-bottom:0.5rem;}
+h4{font-size:0.95rem;font-weight:600;color:var(--txt);margin-bottom:0.3rem;}
+.lead{font-size:0.95rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;margin-bottom:1rem;}
+.card.cl{border-left:4px solid var(--cyan);}
+.card.gl{border-left:4px solid var(--gold);}
+.card.ll{border-left:4px solid var(--lime);}
+.card.rl{border-left:4px solid var(--red);}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem;}
+.dark-card{background:var(--ink);color:#fff;border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.dark-card h3{color:var(--gold);font-size:1.05rem;margin-bottom:0.75rem;}
+.dark-card p,.dark-card li{font-size:0.88rem;color:rgba(255,255,255,0.72);line-height:1.65;}
+.dark-card ul{padding-left:1.1rem;}
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;padding:3px 9px;border-radius:4px;}
+.tg{background:var(--gold2);color:#7A4F00;}
+.tc{background:var(--cyan2);color:#005F69;}
+.tl{background:var(--lime2);color:#145A00;}
+.tr{background:var(--red2);color:#8B0000;}
+.tn{background:#EEF3FF;color:var(--steel);}
+.tbl-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:0.875rem;}
+th{background:var(--steel);color:#fff;padding:10px 14px;text-align:left;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.9rem;letter-spacing:0.5px;}
+td{padding:10px 14px;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:nth-child(even) td{background:#F8FAFD;}
+.step{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem;}
+.snum{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;}
+.sbody h4{font-weight:600;font-size:0.95rem;color:var(--ink);margin-bottom:0.25rem;}
+.sbody p{font-size:0.88rem;color:var(--muted);line-height:1.6;}
+.sbody ul{padding-left:1.1rem;margin-top:0.35rem;}
+.sbody ul li{font-size:0.87rem;color:var(--muted);margin-bottom:0.22rem;line-height:1.5;}
+.phase{background:var(--mid);color:#fff;border-radius:10px;padding:1rem 1.4rem;margin:1.5rem 0 1rem;display:flex;align-items:center;gap:10px;}
+.phase .pnum{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.5rem;color:var(--cyan);}
+.phase h3{color:#fff;margin:0;font-size:1rem;}
+.tl{position:relative;padding-left:1.75rem;}
+.tl::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--border);}
+.tli{position:relative;margin-bottom:1.4rem;}
+.tldot{position:absolute;left:-1.75rem;top:3px;width:14px;height:14px;border-radius:50%;background:var(--cyan);border:2px solid var(--card);box-shadow:0 0 0 2px var(--cyan);}
+.tli h4{font-weight:600;font-size:0.93rem;color:var(--ink);margin-bottom:0.2rem;}
+.tli p{font-size:0.86rem;color:var(--muted);line-height:1.55;}
+.met-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.9rem;margin:1rem 0;}
+.met{border-radius:10px;padding:1.1rem;text-align:center;}
+.mv{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:2rem;line-height:1;}
+.ml{font-size:11px;font-weight:500;margin-top:5px;}
+.ms{font-size:10px;opacity:0.7;margin-top:2px;}
+.m1{background:var(--cyan2);color:#005F69;}
+.m2{background:var(--gold2);color:#7A4F00;}
+.m3{background:var(--lime2);color:#145A00;}
+.m4{background:#F0EEFF;color:#4A00A0;}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:0.75rem 0;}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;}
+.dot{width:7px;height:7px;border-radius:50%;}
+.dc{background:var(--cyan);}
+.dg{background:var(--gold);}
+.dl{background:var(--lime);}
+.dr{background:var(--red);}
+.acc-item{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;overflow:hidden;}
+.acc-head{display:flex;align-items:center;gap:10px;padding:1rem 1.2rem;cursor:pointer;transition:background 0.15s;}
+.acc-head:hover{background:#F4F7FB;}
+.acc-letter{width:32px;height:32px;border-radius:8px;background:var(--ink);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;flex-shrink:0;}
+.acc-title{flex:1;font-weight:600;font-size:0.93rem;color:var(--ink);}
+.acc-sub{font-size:11px;color:var(--muted);}
+.acc-arr{font-size:14px;color:var(--muted);transition:transform 0.2s;}
+.acc-body{display:none;padding:0 1.2rem 1.1rem;border-top:1px solid var(--border);}
+.acc-body.open{display:block;}
+.acc-body p{font-size:0.88rem;color:var(--muted);line-height:1.65;margin-top:0.75rem;}
+.acc-body ul{padding-left:1.1rem;margin-top:0.5rem;}
+.acc-body ul li{font-size:0.87rem;color:var(--muted);margin-bottom:0.2rem;line-height:1.5;}
+.acc-body .mini-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.6rem;margin-top:0.75rem;}
+.mini-box{background:#F4F7FB;border-radius:8px;padding:0.75rem;text-align:center;font-size:11px;color:var(--muted);}
+.mini-box .mico{font-size:20px;margin-bottom:4px;}
+.mini-box strong{display:block;font-size:12px;color:var(--txt);margin-bottom:2px;}
+.mod-card{display:flex;align-items:flex-start;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:0.7rem;}
+.mod-num{flex-shrink:0;width:36px;height:36px;border-radius:8px;background:var(--steel);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;}
+.mod-info h4{font-size:0.93rem;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.mod-info p{font-size:12px;color:var(--muted);}
+.mod-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.ft{background:var(--ink);color:rgba(255,255,255,0.4);text-align:center;padding:1.25rem;font-size:12px;margin-top:2rem;border-top:1px solid rgba(255,255,255,0.06);}
+.ft strong{color:var(--cyan);}
+@media(max-width:580px){.hero-inner{grid-template-columns:1fr;}.shield-wrap{display:none;}.stats-row{gap:1rem;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="blink"></span>Google Workspace · LMS Empresarial</div>
+      <h1>Capacitación con<br><span class="accent">Google</span> <span class="gold">Classroom</span></h1>
+      <p class="tagline"><strong>Conocimiento que protege. Tecnología que no falla.</strong><br>Guía completa para transformar la formación de guardas de seguridad en un sistema digital, medible y blindado.</p>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-n">7</div><div class="stat-l">Módulos</div></div>
+        <div class="stat"><div class="stat-n">15</div><div class="stat-l">Pasos detallados</div></div>
+        <div class="stat"><div class="stat-n">12</div><div class="stat-l">Herramientas</div></div>
+        <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Escalabilidad</div></div>
+      </div>
+    </div>
+    <div class="shield-wrap">
+      <svg class="shield" viewBox="0 0 100 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 4L8 18V52C8 74 27 94 50 104C73 94 92 74 92 52V18L50 4Z" fill="#0F2847" stroke="#00D4E8" stroke-width="2"/>
+        <path d="M50 14L16 26V52C16 70 31 87 50 96C69 87 84 70 84 52V26L50 14Z" fill="#1E3A5F"/>
+        <path d="M32 54L44 66L68 42" stroke="#00D4E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="54" r="22" stroke="#00D4E8" stroke-width="1" stroke-dasharray="3 3" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <button class="tab-btn on" onclick="show('intro',this)">🏫 ¿Qué es?</button>
+  <button class="tab-btn" onclick="show('why',this)">⚡ ¿Por qué usarlo?</button>
+  <button class="tab-btn" onclick="show('partes',this)">🔧 Partes del sistema</button>
+  <button class="tab-btn" onclick="show('tema',this)">🎯 Tema de capacitación</button>
+  <button class="tab-btn" onclick="show('paso',this)">📋 Paso a paso</button>
+  <button class="tab-btn" onclick="show('benef',this)">✅ Beneficios</button>
+  <button class="tab-btn" onclick="show('impacto',this)">📊 Impacto</button>
+</div>
+
+<div class="main">
+
+<div class="pane on" id="p-intro">
+  <h2>¿Qué es Google Classroom?</h2>
+  <p class="lead">Un sistema de gestión del aprendizaje (LMS) gratuito, desarrollado por Google, que permite crear, organizar y administrar capacitaciones digitales completas — sin instalar nada, desde cualquier dispositivo.</p>
+  <div class="dark-card">
+    <h3>Definición operacional para seguridad privada</h3>
+    <p>Google Classroom es el <strong style="color:#fff;">"cuartel de formación digital"</strong> de tu empresa. Conecta al instructor con todos los guardas a través de un entorno seguro, trazable y 100% integrado con Drive, Meet, Forms, Docs y YouTube. No requiere infraestructura propia — funciona con el Gmail que el guarda ya tiene en su celular.</p>
+  </div>
+  <div class="grid2">
+    <div class="card cl"><span class="tag tc">Acceso</span><h3 style="margin-top:0.6rem;">Aula sin perímetro</h3><p style="font-size:0.88rem;color:var(--muted);">Capacita guardas en su puesto, en casa o entre turnos. Sin horarios fijos ni desplazamientos.</p></div>
+    <div class="card gl"><span class="tag tg">Control</span><h3 style="margin-top:0.6rem;">Gestión centralizada</h3><p style="font-size:0.88rem;color:var(--muted);">El instructor controla tareas, calificaciones, entregas y avances desde un solo panel de mando.</p></div>
+    <div class="card ll"><span class="tag tl">Integración</span><h3 style="margin-top:0.6rem;">Ecosistema Google completo</h3><p style="font-size:0.88rem;color:var(--muted);">Meet, Drive, Docs, Forms, Slides y Calendar conectados en una sola plataforma.</p></div>
+    <div class="card rl"><span class="tag tr">Evidencia</span><h3 style="margin-top:0.6rem;">Trazabilidad legal</h3><p style="font-size:0.88rem;color:var(--muted);">Cada acceso, entrega y calificación queda registrado con fecha, hora y nombre del guarda.</p></div>
+  </div>
+  <h3>Cómo resuelve los retos de tu empresa</h3>
+  <div class="tbl-wrap" style="margin-top:0.75rem;">
+    <table>
+      <tr><th>Reto de la empresa</th><th>Solución en Classroom</th></tr>
+      <tr><td>Guardas en turnos y sedes distintas</td><td>Acceso 24/7 desde móvil o PC</td></tr>
+      <tr><td>Capacitaciones obligatorias por ley</td><td>Registro automático digital con fecha y nombre</td></tr>
+      <tr><td>Sin infraestructura tecnológica propia</td><td>100% en la nube, gratuito, sin instalación</td></tr>
+      <tr><td>Personal con bajo nivel tecnológico</td><td>Interfaz simple, similar a WhatsApp</td></tr>
+      <tr><td>Alta rotación de personal</td><td>Inscripción con código de 6 caracteres</td></tr>
+      <tr><td>Falta de evidencias documentadas</td><td>Calificaciones y entregas exportables a Excel</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="pane" id="p-why">
+  <h2>¿Por qué capacitar en Google Classroom?</h2>
+  <p class="lead">Porque el 85% de los guardas ya tienen Gmail en su celular sin saberlo. Classroom convierte esa cuenta en su portal de formación profesional, sin costos adicionales.</p>
+  <div class="dark-card">
+    <h3>Argumento de impacto para la dirección</h3>
+    <ul>
+      <li>La Supervigilancia exige capacitación continua documentada — Classroom genera esa evidencia automáticamente.</li>
+      <li>Una capacitación presencial de 4h cuesta 3–5 veces más que una equivalente en Classroom.</li>
+      <li>El Ministerio del Trabajo acepta formación virtual documentada como evidencia válida en inspecciones.</li>
+      <li>Con Classroom, 5 o 5.000 guardas se capacitan con el mismo costo: cero.</li>
+    </ul>
+  </div>
+  <h3>Comparativo directo</h3>
+  <div class="tbl-wrap" style="margin-top:0.75rem;">
+    <table>
+      <tr><th>Criterio</th><th>Presencial tradicional</th><th>Google Classroom</th></tr>
+      <tr><td>Costo por persona</td><td>$80.000 – $150.000 COP</td><td style="color:#005F69;font-weight:600;">$0 (gratuito)</td></tr>
+      <tr><td>Registro de asistencia</td><td>Lista en papel (puede perderse)</td><td style="color:#005F69;font-weight:600;">Digital, automático, en la nube</td></tr>
+      <tr><td>Repetición del contenido</td><td>Imposible sin otro evento</td><td style="color:#005F69;font-weight:600;">Ilimitada, a demanda</td></tr>
+      <tr><td>Evidencia para auditorías</td><td>Difícil de centralizar</td><td style="color:#005F69;font-weight:600;">Exportable con fechas y nombres</td></tr>
+      <tr><td>Acceso en turno nocturno</td><td>No</td><td style="color:#005F69;font-weight:600;">Sí, 24 horas al día</td></tr>
+      <tr><td>Multimedia integrada</td><td>Limitada</td><td style="color:#005F69;font-weight:600;">Video, PDF, Forms, Meet, Drive</td></tr>
+    </table>
+  </div>
+  <h3 style="margin-top:1.5rem;">Razones específicas para guardas de seguridad</h3>
+  <div class="grid2" style="margin-top:0.75rem;">
+    <div class="card cl"><span class="tag tc">Legal</span><h3 style="margin-top:0.6rem;">Cumplimiento normativo</h3><p style="font-size:0.88rem;color:var(--muted);">Genera el historial de evidencias necesario para inspecciones de la Supervigilancia y auditorías laborales.</p></div>
+    <div class="card gl"><span class="tag tg">Operativo</span><h3 style="margin-top:0.6rem;">Sin afectar la operación</h3><p style="font-size:0.88rem;color:var(--muted);">El guarda se capacita en su tiempo libre. No se interrumpen turnos críticos de vigilancia.</p></div>
+    <div class="card ll"><span class="tag tl">Calidad</span><h3 style="margin-top:0.6rem;">Contenido estandarizado</h3><p style="font-size:0.88rem;color:var(--muted);">Todos reciben exactamente el mismo material y la misma evaluación, sin importar la sede.</p></div>
+    <div class="card rl"><span class="tag tr">Datos</span><h3 style="margin-top:0.6rem;">Medición real del aprendizaje</h3><p style="font-size:0.88rem;color:var(--muted);">Con Forms sabes qué aprendió cada guarda, qué falló y quién necesita refuerzo — con datos, no suposiciones.</p></div>
+  </div>
+</div>
+
+<div class="pane" id="p-partes">
+  <h2>Partes del sistema Classroom</h2>
+  <p class="lead">Cada sección de Classroom tiene una función específica. Haz clic en cada parte para expandir su explicación completa.</p>
+  <div class="acc-item"><div class="acc-head" onclick="tog(this)"><div class="acc-letter">A</div><div><div class="acc-title">Panel principal — Tablero de control</div><div class="acc-sub">La pantalla de inicio del instructor y del guarda</div></div><span class="acc-arr">▼</span></div><div class="acc-body"><p>Es la primera pantalla al ingresar. El instructor ve todos sus cursos activos. El guarda ve todos los cursos en que está inscrito, junto con tareas pendientes y entregas próximas. Funciona como una central de operaciones educativas.</p><ul><li>Muestra pendientes, entregas próximas y actividad reciente en tiempo real.</li><li>El guarda ingresa y sabe de inmediato qué le falta completar.</li><li>Desde aquí se accede a cualquier sección del curso en un solo toque.</li></ul></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="tog(this)"><div class="acc-letter">B</div><div><div class="acc-title">Tablón (Stream) — Muro de comunicación oficial</div><div class="acc-sub">Canal de anuncios y participación del grupo</div></div><span class="acc-arr">▼</span></div><div class="acc-body"><p>Es el canal de comunicación del curso. El instructor publica anuncios, recordatorios y actualizaciones. Los guardas pueden comentar y hacer preguntas directamente. Equivale al tablón físico de la sede, pero digital, con historial y alcance a todos los guardas simultáneamente.</p><ul><li>Se pueden fijar anuncios críticos: cambios de protocolo, fechas límite, normativas nuevas.</li><li>El instructor puede silenciar comentarios si el grupo es muy grande.</li><li>Todos los anuncios generan notificación en el móvil del guarda.</li></ul></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="tog(this)"><div class="acc-letter">C</div><div><div class="acc-title">Trabajo en clase (Classwork) — El núcleo pedagógico</div><div class="acc-sub">Todo el contenido educativo vive aquí</div></div><span class="acc-arr">▼</span></div><div class="acc-body"><p>La sección más importante. Aquí el instructor crea todos los contenidos organizados por módulos. Cuatro tipos de actividad disponibles:</p><ul><li><strong>Tareas:</strong> el guarda sube una evidencia — foto de práctica, documento firmado, informe.</li><li><strong>Cuestionarios:</strong> evaluaciones con Google Forms, calificación automática e instantánea.</li><li><strong>Material:</strong> PDFs, videos de YouTube, presentaciones de Drive, sin actividad asociada.</li><li><strong>Preguntas:</strong> debates cortos o reflexiones sobre situaciones reales de seguridad.</li></ul></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="tog(this)"><div class="acc-letter">D</div><div><div class="acc-title">Personas (People) — Control de participantes</div><div class="acc-sub">Gestión de guardas e instructores</div></div><span class="acc-arr">▼</span></div><div class="acc-body"><p>El instructor gestiona quién tiene acceso al curso: agregar guardas por correo, invitar por código o añadir co-instructores.</p><ul><li>El código de clase tiene 6 caracteres. El guarda lo ingresa y queda inscrito en segundos.</li><li>Se puede eliminar el acceso de guardas dados de baja de la empresa.</li><li>Múltiples instructores pueden co-gestionar el mismo curso.</li></ul></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="tog(this)"><div class="acc-letter">E</div><div><div class="acc-title">Calificaciones (Grades) — Registro oficial</div><div class="acc-sub">El panel de control del desempeño de cada guarda</div></div><span class="acc-arr">▼</span></div><div class="acc-body"><p>Panel completo de calificaciones con nombre de cada guarda, estado de cada entrega y nota obtenida. Exportable directamente a Google Sheets para reportes o ante entes reguladores.</p><ul><li>Sirve como prueba documental para auditorías de la Supervigilancia.</li><li>El instructor puede dejar comentarios privados de retroalimentación a cada guarda.</li><li>Filtros por "Entregado", "Faltante" o "Calificado" para gestión eficiente.</li></ul></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="tog(this)"><div class="acc-letter">F</div><div><div class="acc-title">Google Meet integrado — Sesiones en vivo</div><div class="acc-sub">Videollamadas directas sin salir del curso</div></div><span class="acc-arr">▼</span></div><div class="acc-body"><p>Desde Classroom se lanza una videollamada instantánea con todos los participantes. Sin links externos ni configuraciones adicionales. Ideal para sesiones de refuerzo y emergencias de capacitación.</p><ul><li>La sesión puede grabarse automáticamente en Drive.</li><li>El link permanece siempre disponible — el guarda entra con un solo clic.</li></ul></div></div>
+  <div class="acc-item"><div class="acc-head" onclick="tog(this)"><div class="acc-letter">G</div><div><div class="acc-title">Ecosistema integrado — 6 herramientas en 1</div><div class="acc-sub">Drive · Forms · Sheets · Calendar · YouTube · App móvil</div></div><span class="acc-arr">▼</span></div><div class="acc-body"><div class="mini-feat"><div class="mini-box"><div class="mico">📁</div><strong>Google Drive</strong>Almacena todos los archivos automáticamente. Cero pérdida de materiales.</div><div class="mini-box"><div class="mico">📝</div><strong>Google Forms</strong>Evaluaciones con calificación automática y estadísticas en tiempo real.</div><div class="mini-box"><div class="mico">📊</div><strong>Google Sheets</strong>Exporta calificaciones y genera reportes para auditorías.</div><div class="mini-box"><div class="mico">📅</div><strong>Calendar</strong>Fechas de entrega sincronizadas en el calendario del guarda.</div><div class="mini-box"><div class="mico">▶️</div><strong>YouTube</strong>Videos de protocolo incrustados directamente en los módulos.</div><div class="mini-box"><div class="mico">📱</div><strong>App móvil</strong>iOS y Android. El guarda accede desde su smartphone personal.</div></div></div></div>
+</div>
+
+<div class="pane" id="p-tema">
+  <h2>Tema de capacitación</h2>
+  <p class="lead">De docenas de temas posibles, este es el más estratégico, de mayor impacto operacional y con mayor exigencia legal para demostrar el poder de Classroom en seguridad privada.</p>
+  <div class="dark-card">
+    <h3>"Protocolos de Respuesta ante Emergencias y Situaciones de Riesgo en Puestos de Vigilancia"</h3>
+    <p>Cubre las competencias más críticas que debe dominar un guarda: qué hacer ante un robo, una emergencia médica, una evacuación o una amenaza de bomba. Es obligatorio por la Supervigilancia, requiere evidencia de formación y tiene impacto directo en vidas humanas y en la responsabilidad legal de la empresa.</p>
+  </div>
+  <div class="grid2">
+    <div class="card cl"><span class="tag tc">Urgente</span><h3 style="margin-top:0.5rem;">Mayor prioridad operacional</h3><p style="font-size:0.88rem;color:var(--muted);">Un guarda sin esta formación puede costar vidas o generar responsabilidad penal y civil para la empresa.</p></div>
+    <div class="card gl"><span class="tag tg">Multimedia</span><h3 style="margin-top:0.5rem;">Ideal para Classroom</h3><p style="font-size:0.88rem;color:var(--muted);">Usa video, PDF de protocolos, formularios de evaluación práctica y fotos de evidencia — todo integrado.</p></div>
+    <div class="card ll"><span class="tag tl">Evaluable</span><h3 style="margin-top:0.5rem;">Medición automática</h3><p style="font-size:0.88rem;color:var(--muted);">Google Forms evalúa con escenarios reales. La nota queda registrada automáticamente con fecha y hora.</p></div>
+    <div class="card rl"><span class="tag tr">Legal</span><h3 style="margin-top:0.5rem;">Exigido por normativa</h3><p style="font-size:0.88rem;color:var(--muted);">Requerido por la Resolución 1565 y la normativa de la Supervigilancia. Classroom genera el registro documental.</p></div>
+  </div>
+  <h3>Estructura del curso — 7 módulos</h3>
+  <div style="margin-top:0.75rem;">
+    <div class="mod-card"><div class="mod-num">01</div><div class="mod-info"><h4>Fundamentos del protocolo de emergencia</h4><p>Conceptos base, cadena de mando y responsabilidades del guarda en una situación crítica.</p><div class="mod-tags"><span class="tag tc">Video</span><span class="tag tn">PDF</span></div></div></div>
+    <div class="mod-card"><div class="mod-num">02</div><div class="mod-info"><h4>Respuesta ante robo o asalto</h4><p>Protocolos de actuación, comunicación con la central y qué NO hacer durante un asalto armado.</p><div class="mod-tags"><span class="tag tc">Video</span><span class="tag tl">Cuestionario</span></div></div></div>
+    <div class="mod-card"><div class="mod-num">03</div><div class="mod-info"><h4>Primeros auxilios básicos en puesto</h4><p>RCP, posición de recuperación, atención de heridas y contacto con emergencias médicas.</p><div class="mod-tags"><span class="tag tc">Video YouTube</span><span class="tag tg">Tarea práctica</span></div></div></div>
+    <div class="mod-card"><div class="mod-num">04</div><div class="mod-info"><h4>Evacuación y control de multitudes</h4><p>Rutas de evacuación, puntos de encuentro, manejo de pánico y coordinación con bomberos.</p><div class="mod-tags"><span class="tag tn">Presentación</span><span class="tag tl">Formulario</span></div></div></div>
+    <div class="mod-card"><div class="mod-num">05</div><div class="mod-info"><h4>Amenaza de bomba o materiales peligrosos</h4><p>Identificación de objetos sospechosos, protocolo de desalojo y reporte a autoridades.</p><div class="mod-tags"><span class="tag tn">PDF</span><span class="tag tl">Cuestionario</span></div></div></div>
+    <div class="mod-card"><div class="mod-num">06</div><div class="mod-info"><h4>Comunicación en crisis — radio y celular</h4><p>Uso correcto del radio, fraseología de emergencia y reporte estructurado a la central.</p><div class="mod-tags"><span class="tag tc">Video</span><span class="tag tg">Tarea</span></div></div></div>
+    <div class="mod-card"><div class="mod-num">07</div><div class="mod-info"><h4>Evaluación final — Examen integral</h4><p>40 preguntas de opción múltiple con escenarios reales. Nota mínima de aprobación: 70%.</p><div class="mod-tags"><span class="tag tr">Examen oficial</span><span class="tag tn">Google Forms</span></div></div></div>
+  </div>
+</div>
+
+<div class="pane" id="p-paso">
+  <h2>Paso a paso — Implementación completa</h2>
+  <p class="lead">15 pasos divididos en 4 fases. Desde abrir Classroom hasta que el primer guarda completa su evaluación y el reporte llega a la dirección.</p>
+  <div class="phase"><span class="pnum">01</span><div><h3>Preparación — Antes de ingresar a Classroom</h3></div></div>
+  <div class="step"><div class="snum">1</div><div class="sbody"><h4>Preparar la cuenta Google institucional</h4><p>El instructor necesita una cuenta Gmail activa. Recomendación: crear una cuenta exclusiva para capacitaciones como formacion.seguridad@gmail.com. Si la empresa tiene Google Workspace, el administrador habilita Classroom desde la consola de administración en admin.google.com.</p></div></div>
+  <div class="step"><div class="snum">2</div><div class="sbody"><h4>Recopilar correos Gmail de todos los guardas</h4><p>Solicitar al área de RRHH la lista de correos Gmail de todos los guardas. Si alguno no tiene Gmail, se crea uno en 3 minutos en accounts.google.com. Guardar la lista en Google Sheets para control.</p><ul><li>Formato sugerido: nombreapellido.empresa@gmail.com</li><li>Verificar que los correos sean activos enviando un mensaje de prueba.</li></ul></div></div>
+  <div class="step"><div class="snum">3</div><div class="sbody"><h4>Organizar los materiales en Google Drive</h4><p>Antes de crear el curso, subir todos los archivos a Drive: PDFs de protocolos, videos propios, presentaciones. Crear una estructura de carpetas clara.</p><ul><li>Carpeta raíz: "Curso Emergencias 2025"</li><li>Subcarpetas: Módulo 01, Módulo 02... Módulo 07</li><li>Videos de YouTube: copiar los enlaces en un documento de texto aparte.</li></ul></div></div>
+  <div class="phase"><span class="pnum">02</span><div><h3>Creación del curso en Classroom</h3></div></div>
+  <div class="step"><div class="snum">4</div><div class="sbody"><h4>Ingresar a classroom.google.com</h4><p>Abrir Chrome, ir a classroom.google.com e iniciar sesión. En la pantalla principal hacer clic en el botón "+" (esquina superior derecha) → "Crear clase".</p><ul><li>En móvil: descargar "Google Classroom" de Play Store o App Store.</li></ul></div></div>
+  <div class="step"><div class="snum">5</div><div class="sbody"><h4>Completar los datos del curso</h4><p>Rellenar el formulario de creación:</p><ul><li><strong>Nombre:</strong> Protocolos de Emergencia — Guardas 2025</li><li><strong>Sección:</strong> Capacitación Obligatoria — Supervigilancia</li><li><strong>Asignatura:</strong> Seguridad Privada</li><li><strong>Sala:</strong> Virtual — Todas las sedes</li></ul></div></div>
+  <div class="step"><div class="snum">6</div><div class="sbody"><h4>Personalizar la portada del curso</h4><p>Hacer clic en "Seleccionar tema" para cambiar la imagen de portada. Elegir un tema oscuro y serio, acorde al contexto de seguridad. También se puede subir una imagen con el logo de la empresa.</p></div></div>
+  <div class="step"><div class="snum">7</div><div class="sbody"><h4>Copiar y distribuir el código de clase</h4><p>El código de 6 caracteres aparece en la esquina inferior izquierda de la portada. Es la llave de entrada al curso.</p><ul><li>Compartir por WhatsApp: "Descarga Google Classroom → usa el código: ABC123"</li></ul></div></div>
+  <div class="phase"><span class="pnum">03</span><div><h3>Publicar el contenido del curso</h3></div></div>
+  <div class="step"><div class="snum">8</div><div class="sbody"><h4>Crear los temas (módulos)</h4><p>En la pestaña "Trabajo en clase" → "Crear" → "Tema". Crear un tema por módulo para organizar el contenido de forma visible para el guarda.</p></div></div>
+  <div class="step"><div class="snum">9</div><div class="sbody"><h4>Publicar material de estudio</h4><p>"Crear" → "Material". Adjuntar el PDF desde Drive y pegar el enlace de YouTube. Descripción: "Lee el protocolo completo y ve el video antes del cuestionario." → Publicar.</p></div></div>
+  <div class="step"><div class="snum">10</div><div class="sbody"><h4>Crear el cuestionario de evaluación</h4><p>"Crear" → "Cuestionario de Google Forms". Activar "Calificación automática" en Configuración → Cuestionario. Establecer nota de aprobación: 70%. Guardar y volver a Classroom.</p></div></div>
+  <div class="step"><div class="snum">11</div><div class="sbody"><h4>Crear tarea de evidencia práctica</h4><p>"Crear" → "Tarea". Instrucción: "Graba un video de máximo 1 minuto demostrando la posición de recuperación (PLS). Súbelo aquí." Asignar fecha de entrega con 5 días hábiles. Publicar.</p></div></div>
+  <div class="phase"><span class="pnum">04</span><div><h3>Gestión de guardas y cierre</h3></div></div>
+  <div class="step"><div class="snum">12</div><div class="sbody"><h4>Inscribir a los guardas</h4><p>Pestaña "Personas" → "Agregar estudiantes". Ingresar los correos Gmail de la lista de RRHH o compartir el código por WhatsApp.</p></div></div>
+  <div class="step"><div class="snum">13</div><div class="sbody"><h4>Publicar el anuncio de bienvenida</h4><p>En el Tablón, publicar: "Bienvenidos al curso de Protocolos de Emergencia. Este curso es obligatorio y hace parte de tu expediente laboral. Plazo: 30 días."</p></div></div>
+  <div class="step"><div class="snum">14</div><div class="sbody"><h4>Monitorear el progreso en tiempo real</h4><p>Pestaña "Calificaciones": ver quién entregó, quién aprobó y quién está atrasado. Filtrar por "Faltantes" para identificar guardas atrasados y enviarles un recordatorio privado.</p></div></div>
+  <div class="step"><div class="snum">15</div><div class="sbody"><h4>Exportar el reporte oficial</h4><p>Al finalizar: "Calificaciones" → ícono de Sheets → "Copiar al libro de calificaciones". Se genera la hoja con nombre del guarda, nota por módulo y calificación final — soporte oficial para auditorías.</p></div></div>
+</div>
+
+<div class="pane" id="p-benef">
+  <h2>Beneficios para la empresa y los guardas</h2>
+  <p class="lead">Google Classroom no es solo una herramienta educativa. Es un sistema que impacta directamente en la rentabilidad, el cumplimiento legal y la seguridad operacional de la empresa.</p>
+  <div class="dark-card">
+    <h3>Beneficio #1 — Cumplimiento legal garantizado</h3>
+    <p>La Supervigilancia exige acreditar capacitación continua de los guardas. Con Classroom, la empresa tiene registros digitales con fecha, hora, nombre del guarda y nota obtenida. En una inspección, este reporte se imprime o comparte en segundos — sin buscar papeles ni reconstruir memorias.</p>
+  </div>
+  <div class="grid2">
+    <div class="card cl"><h3>Ahorro de costos real</h3><p style="font-size:0.88rem;color:var(--muted);margin-top:0.5rem;">Elimina costos de salones, instructores presenciales, transporte y refrigerios. Una empresa de 50 guardas puede ahorrar entre $2.000.000 y $5.000.000 COP por ciclo.</p></div>
+    <div class="card gl"><h3>Escalabilidad inmediata</h3><p style="font-size:0.88rem;color:var(--muted);margin-top:0.5rem;">El mismo curso capacita 5 o 5.000 guardas sin costo adicional. Al abrir nuevas sedes, se comparte el código y listo.</p></div>
+    <div class="card ll"><h3>Conocimiento estandarizado</h3><p style="font-size:0.88rem;color:var(--muted);margin-top:0.5rem;">Todos los guardas aprenden exactamente los mismos protocolos, sin variaciones por instructor ni por sede.</p></div>
+    <div class="card rl"><h3>Identificación de brechas</h3><p style="font-size:0.88rem;color:var(--muted);margin-top:0.5rem;">Las estadísticas de Forms muestran qué preguntas fallaron más guardas, permitiendo reforzar exactamente los puntos débiles.</p></div>
+  </div>
+  <h3>Beneficios del ecosistema completo</h3>
+  <div class="pills" style="margin-top:0.75rem;">
+    <div class="pill"><span class="dot dc"></span>Acceso desde cualquier dispositivo</div>
+    <div class="pill"><span class="dot dg"></span>Backups automáticos en Drive</div>
+    <div class="pill"><span class="dot dl"></span>Plataforma 100% gratuita</div>
+    <div class="pill"><span class="dot dr"></span>Notificaciones en tiempo real</div>
+    <div class="pill"><span class="dot dc"></span>Meet integrado para clases en vivo</div>
+    <div class="pill"><span class="dot dg"></span>Calificación automática con Forms</div>
+    <div class="pill"><span class="dot dl"></span>Exportación a Sheets/Excel</div>
+    <div class="pill"><span class="dot dr"></span>App móvil en español</div>
+  </div>
+</div>
+
+<div class="pane" id="p-impacto">
+  <h2>Impacto medible y métricas</h2>
+  <p class="lead">Lo que no se mide no se gestiona. Classroom entrega datos reales que la empresa usa para tomar decisiones basadas en evidencia.</p>
+  <div class="met-grid">
+    <div class="met m1"><div class="mv">100%</div><div class="ml">Trazabilidad</div><div class="ms">Cada acción registrada</div></div>
+    <div class="met m2"><div class="mv">$0</div><div class="ml">Costo plataforma</div><div class="ms">Gratuito con Gmail</div></div>
+    <div class="met m3"><div class="mv">24/7</div><div class="ml">Disponibilidad</div><div class="ms">Sin horario fijo</div></div>
+    <div class="met m4"><div class="mv">∞</div><div class="ml">Usuarios</div><div class="ms">Sin límite de escala</div></div>
+  </div>
+  <h3 style="margin-top:0.5rem;">Indicadores clave a monitorear</h3>
+  <div class="tbl-wrap" style="margin-top:0.75rem;">
+    <table>
+      <tr><th>Indicador</th><th>Cómo medirlo</th><th>Meta sugerida</th></tr>
+      <tr><td>Tasa de completitud</td><td>% guardas que terminaron todos los módulos</td><td>90% en 30 días</td></tr>
+      <tr><td>Nota promedio del curso</td><td>Panel de calificaciones → promedio global</td><td>Mínimo 75/100</td></tr>
+      <tr><td>Aprobación evaluación final</td><td>Forms → estadísticas de respuestas</td><td>Mínimo 80%</td></tr>
+      <tr><td>Tiempo de finalización</td><td>Fechas de entrega vs. publicación</td><td>Menos de 21 días</td></tr>
+      <tr><td>Módulo con más errores</td><td>Forms → preguntas con mayor % de error</td><td>Identificar para refuerzo</td></tr>
+      <tr><td>Guardas sin iniciar</td><td>Calificaciones → estado "Faltante"</td><td>0 al cerrar el plazo</td></tr>
+    </table>
+  </div>
+  <h3 style="margin-top:1.5rem;">Cronograma de implementación — 5 semanas</h3>
+  <div class="tl" style="margin-top:0.9rem;">
+    <div class="tli"><div class="tldot"></div><h4>Semana 1 — Configuración y lanzamiento</h4><p>Crear el curso, subir materiales de Módulos 1 y 2, inscribir a los guardas y publicar el anuncio de bienvenida.</p></div>
+    <div class="tli"><div class="tldot"></div><h4>Semana 2 — Módulos 1 al 3 activos</h4><p>Publicar módulos progresivamente. Monitorear quién inicia. Resolver dudas en el Tablón.</p></div>
+    <div class="tli"><div class="tldot"></div><h4>Semana 3 — Módulos 4 al 6 activos</h4><p>Publicar módulos restantes. Enviar recordatorios a los guardas atrasados. Revisar tareas prácticas.</p></div>
+    <div class="tli"><div class="tldot"></div><h4>Semana 4 — Evaluación final</h4><p>Publicar el examen integral (Módulo 7). Plazo: 5 días hábiles. Calificar y retroalimentar.</p></div>
+    <div class="tli"><div class="tldot" style="background:var(--gold);box-shadow:0 0 0 2px var(--gold);"></div><h4>Semana 5 — Cierre y reporte oficial</h4><p>Exportar calificaciones a Sheets. Generar certificados. Archivar reporte en expediente de cada guarda.</p></div>
+  </div>
+  <div class="dark-card" style="margin-top:1.5rem;">
+    <h3>Mensaje final para la dirección</h3>
+    <p>Google Classroom no es un experimento. Es la plataforma con la que el 60% de las instituciones educativas del mundo ya forman a sus equipos. Adoptarla en seguridad privada no es apostar por tecnología nueva — es dejar de desperdiciar recursos en métodos sin evidencia, sin escala y sin trazabilidad. La inversión es cero. El impacto es inmediato. La responsabilidad legal: cubierta.</p>
+  </div>
+</div>
+
+</div>
+
+<div class="ft">
+  <strong>Conocimiento que protege. Tecnología que no falla.</strong> · Google Classroom para Seguridad Privada · 2025
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function tog(head){
+  const body=head.nextElementSibling;
+  const arr=head.querySelector('.acc-arr');
+  const open=body.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.acc-arr').forEach(a=>a.style.transform='rotate(0deg)');
+  if(!open){body.classList.add('open');arr.style.transform='rotate(180deg)';}
+}
+</script>
+<!-- SISTEMA DE CONTROL DE ACCESO - NO ELIMINAR -->
+<style>
+#access-overlay{position:fixed;inset:0;background:#0a0f1e;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;}
+#access-box{background:#1a2035;border:1px solid #2a3a6e;border-radius:16px;padding:40px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+#access-box h2{color:#fff;margin:0 0 8px;font-size:1.4rem;}
+#access-box p{color:#8899bb;margin:0 0 24px;font-size:.9rem;}
+#access-box input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:8px;border:1px solid #2a3a6e;background:#0d1428;color:#fff;font-size:1rem;margin-bottom:12px;outline:none;}
+#access-box input:focus{border-color:#4a7aff;}
+#access-box button{width:100%;padding:12px;border-radius:8px;border:none;background:linear-gradient(135deg,#4a7aff,#7c4aff);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;}
+#access-box button:hover{opacity:.9;}
+#access-err{color:#ff6b6b;font-size:.85rem;margin-top:8px;min-height:20px;}
+#blocked-overlay{position:fixed;inset:0;background:#0a0f1e;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;}
+#blocked-box{background:#1a2035;border:1px solid #6e2a2a;border-radius:16px;padding:40px;max-width:400px;width:90%;text-align:center;}
+#blocked-box h2{color:#ff6b6b;margin:0 0 12px;}
+#blocked-box p{color:#8899bb;margin:0;}
+</style>
+<div id="blocked-overlay" style="display:none">
+  <div id="blocked-box">
+    <div style="font-size:3rem;margin-bottom:16px">&#x1F512;</div>
+    <h2>Contenido No Disponible</h2>
+    <p>Este recurso ha sido temporalmente bloqueado por el administrador.</p>
+  </div>
+</div>
+<div id="access-overlay" style="display:none">
+  <div id="access-box">
+    <div style="font-size:3rem;margin-bottom:16px">&#x1F510;</div>
+    <h2>Acceso Protegido</h2>
+    <p>Ingresa la clave para ver este contenido</p>
+    <input type="password" id="access-input" placeholder="Contrasena de acceso" onkeydown="if(event.key===String.fromCharCode(13))checkAccess()">
+    <button onclick="checkAccess()">Ingresar</button>
+    <div id="access-err"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var CONFIG={bloqueado:false,requierePassword:false,password:"aiseg2025"};
+  var SESSION_KEY="aiseg_access_"+window.location.pathname;
+  function init(){
+    if(CONFIG.bloqueado){document.getElementById("blocked-overlay").style.display="flex";document.body.style.overflow="hidden";return;}
+    if(CONFIG.requierePassword){var ok=sessionStorage.getItem(SESSION_KEY);if(!ok){document.getElementById("access-overlay").style.display="flex";document.body.style.overflow="hidden";setTimeout(function(){document.getElementById("access-input").focus();},100);}}
+  }
+  window.checkAccess=function(){var val=document.getElementById("access-input").value;if(val===CONFIG.password){sessionStorage.setItem(SESSION_KEY,"1");document.getElementById("access-overlay").style.display="none";document.body.style.overflow="";}else{document.getElementById("access-err").textContent="Contrasena incorrecta. Intentalo de nuevo.";document.getElementById("access-input").value="";document.getElementById("access-input").focus();}};
+  init();
+})();
+</script>
+<!-- FIN SISTEMA DE CONTROL DE ACCESO -->
+</body>
+</html>

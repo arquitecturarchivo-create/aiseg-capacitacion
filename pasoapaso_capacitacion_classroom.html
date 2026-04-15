@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paso a Paso — Crear Capacitación en Google Classroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#08111F;--navy:#0C2340;--blue:#1A3F6F;
+  --gold:#EFA500;--gold2:#FFF8E6;
+  --cyan:#00BCD4;--cyan2:#E0F7FA;
+  --green:#2E7D32;--green2:#E8F5E9;
+  --red:#C62828;--red2:#FFEBEE;
+  --orange:#E65100;--orange2:#FFF3E0;
+  --bg:#F0F4F8;--card:#FFFFFF;--border:#D8E2EE;
+  --txt:#08111F;--muted:#4A5E7A;--light:#8096AF;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);}
+
+/* TOP BAR */
+.topbar{background:var(--ink);color:rgba(255,255,255,0.5);font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:8px 2rem;display:flex;justify-content:space-between;align-items:center;}
+.topbar strong{color:var(--cyan);}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.8);}}
+
+/* HERO */
+.hero{background:var(--navy);overflow:hidden;position:relative;}
+.hero-stripe{position:absolute;top:0;left:0;width:5px;height:100%;background:var(--gold);}
+.hero-inner{padding:2.5rem 2rem 2rem 2.5rem;position:relative;z-index:1;}
+.hero-eyebrow{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:0.75rem;}
+.hero h1{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.05;color:#fff;margin-bottom:0.75rem;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero-sub{font-size:0.9rem;color:rgba(255,255,255,0.55);line-height:1.7;max-width:600px;margin-bottom:1.5rem;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1rem;}
+.meta-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:6px 12px;font-size:12px;color:rgba(255,255,255,0.7);}
+.meta-chip span{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--gold);font-size:1rem;}
+.hero-grid{position:absolute;right:0;top:0;bottom:0;width:200px;opacity:0.04;background-image:repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 30px),repeating-linear-gradient(90deg,#fff 0,#fff 1px,transparent 1px,transparent 30px);}
+
+/* PHASE NAV */
+.phase-nav{background:var(--ink);display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,0.07);}
+.phase-nav::-webkit-scrollbar{display:none;}
+.pnav-btn{flex:none;padding:0;border:none;background:transparent;cursor:pointer;}
+.pnav-inner{display:flex;align-items:center;gap:8px;padding:0.8rem 1.1rem;border-bottom:3px solid transparent;transition:all 0.2s;}
+.pnav-btn.on .pnav-inner{border-bottom-color:var(--gold);}
+.pnav-num{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.8rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.pnav-btn.on .pnav-num{background:var(--gold);color:var(--ink);}
+.pnav-label{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.5px;color:rgba(255,255,255,0.4);white-space:nowrap;transition:all 0.2s;}
+.pnav-btn.on .pnav-label,.pnav-btn:hover .pnav-label{color:rgba(255,255,255,0.9);}
+
+/* CONTENT AREA */
+.wrap{max-width:940px;margin:0 auto;padding:2rem 1.5rem;}
+.phase-pane{display:none;}
+.phase-pane.on{display:block;animation:slideIn 0.3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* PHASE HEADER */
+.phase-header{display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:2px solid var(--border);}
+.phase-num-big{flex-shrink:0;width:60px;height:60px;border-radius:12px;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.6rem;}
+.phase-title h2{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.6rem;color:var(--navy);margin-bottom:0.2rem;}
+.phase-title p{font-size:0.88rem;color:var(--muted);line-height:1.6;}
+
+/* STEP CARDS */
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:1rem;}
+.step-head{display:flex;align-items:center;gap:0;cursor:pointer;}
+.step-num-bar{background:var(--navy);color:var(--gold);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.3rem;width:52px;min-height:58px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-head-info{flex:1;padding:0.85rem 1.1rem;}
+.step-head-info h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.05rem;color:var(--navy);margin-bottom:2px;}
+.step-head-info p{font-size:11px;color:var(--light);}
+.step-toggle{width:44px;display:flex;align-items:center;justify-content:center;color:var(--light);font-size:18px;transition:transform 0.2s;flex-shrink:0;}
+.step-toggle.open{transform:rotate(180deg);}
+.step-body{display:none;padding:1.25rem 1.2rem 1.25rem 1.2rem;border-top:1px solid var(--border);background:#FAFBFD;}
+.step-body.open{display:block;}
+
+/* STEP BODY ELEMENTS */
+.sb-lead{font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;margin-bottom:1rem;}
+.sb-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1rem;}
+.sb-box h4{font-size:0.88rem;font-weight:600;color:var(--navy);margin-bottom:0.3rem;}
+.sb-box p{font-size:0.82rem;color:var(--muted);line-height:1.55;}
+.sb-box.cyan{border-top:3px solid var(--cyan);}
+.sb-box.gold{border-top:3px solid var(--gold);}
+.sb-box.green{border-top:3px solid var(--green);}
+.sb-box.red{border-top:3px solid var(--red);}
+.sb-box.orange{border-top:3px solid var(--orange);}
+.action-list{list-style:none;padding:0;}
+.action-list li{display:flex;gap:10px;align-items:flex-start;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.88rem;color:var(--muted);line-height:1.5;}
+.action-list li:last-child{border-bottom:none;}
+.action-list .bullet{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;font-family:'Rajdhani',sans-serif;}
+.warn-box{background:var(--gold2);border:1px solid #F0C94020;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:0.85rem 1rem;margin-top:0.75rem;font-size:0.85rem;color:#5A3A00;line-height:1.6;}
+.info-box{background:var(--cyan2);border-left:4px solid var(--cyan);border-radius:0 8px 8px 0;padding:0.85rem 1rem;margin-top:0.75rem;font-size:0.85rem;color:#004D5A;line-height:1.6;}
+.success-box{background:var(--green2);border-left:4px solid var(--green);border-radius:0 8px 8px 0;padding:0.85rem 1rem;margin-top:0.75rem;font-size:0.85rem;color:#1B4A1C;line-height:1.6;}
+.code-block{background:#0D1E33;color:#7FFFD4;font-family:monospace;font-size:0.82rem;padding:0.85rem 1rem;border-radius:8px;margin-top:0.75rem;line-height:1.7;white-space:pre-wrap;}
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.5px;padding:2px 8px;border-radius:4px;text-transform:uppercase;}
+.tg{background:var(--gold2);color:#6A3A00;}
+.tc{background:var(--cyan2);color:#005060;}
+.tl{background:var(--green2);color:#1B4A1C;}
+.tr{background:var(--red2);color:#8B0000;}
+.to{background:var(--orange2);color:#5A2A00;}
+.img-mock{background:var(--ink);border-radius:8px;padding:1.25rem;margin-top:0.75rem;display:flex;align-items:center;gap:1rem;}
+.img-mock .icon{font-size:2.5rem;}
+.img-mock p{font-size:0.83rem;color:rgba(255,255,255,0.6);line-height:1.6;}
+.img-mock strong{color:var(--cyan);}
+.checklist{list-style:none;padding:0;margin-top:0.75rem;}
+.checklist li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:0.87rem;color:var(--muted);}
+.check{flex-shrink:0;width:16px;height:16px;border-radius:3px;border:1.5px solid var(--cyan);margin-top:1px;}
+.nav-btns{display:flex;justify-content:space-between;margin-top:2rem;gap:1rem;}
+.nav-btn-prev,.nav-btn-next{display:flex;align-items:center;gap:6px;padding:0.7rem 1.3rem;border-radius:8px;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.95rem;cursor:pointer;border:none;transition:all 0.2s;}
+.nav-btn-prev{background:transparent;border:1.5px solid var(--border);color:var(--muted);}
+.nav-btn-prev:hover{background:var(--border);}
+.nav-btn-next{background:var(--navy);color:#fff;}
+.nav-btn-next:hover{background:var(--ink);}
+.nav-btn-next:disabled,.nav-btn-prev:disabled{opacity:0.3;cursor:default;}
+.progress-bar{height:3px;background:var(--border);border-radius:3px;margin-bottom:1.75rem;overflow:hidden;}
+.progress-fill{height:100%;background:var(--gold);border-radius:3px;transition:width 0.4s ease;}
+
+/* SUMMARY */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.sum-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem;text-align:center;}
+.sum-icon{font-size:1.8rem;margin-bottom:0.4rem;}
+.sum-label{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.95rem;color:var(--navy);margin-bottom:0.2rem;}
+.sum-desc{font-size:11px;color:var(--light);}
+.final-dark{background:var(--ink);border-radius:12px;padding:1.5rem;margin-top:1.5rem;}
+.final-dark h3{font-family:'Rajdhani',sans-serif;color:var(--gold);font-size:1.1rem;margin-bottom:0.75rem;}
+.final-dark p,.final-dark li{font-size:0.88rem;color:rgba(255,255,255,0.7);line-height:1.7;}
+.final-dark ul{padding-left:1.1rem;}
+
+.ft{background:var(--ink);color:rgba(255,255,255,0.35);text-align:center;padding:1.25rem;font-size:12px;border-top:1px solid rgba(255,255,255,0.06);}
+.ft strong{color:var(--gold);}
+@media(max-width:600px){.hero-inner{padding:1.75rem 1.25rem;}.wrap{padding:1.25rem 1rem;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span><strong>Google Classroom</strong> · Guía de Implementación</span>
+  <div class="topbar-right"><div class="pulse"></div><span>Sistema activo</span></div>
+</div>
+
+<div class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Manual operativo · Seguridad Privada</div>
+    <h1>Cómo crear una capacitación<br><em>paso a paso</em> en Google Classroom</h1>
+    <p class="hero-sub">Guía completa para diseñar, publicar y gestionar un curso de capacitación puntual. Tema: <strong style="color:rgba(255,255,255,0.85);">Uso correcto del radio de comunicación en situaciones de emergencia.</strong> Cada paso incluye qué hacer, cómo hacerlo y por qué importa.</p>
+    <div class="hero-meta">
+      <div class="meta-chip"><span>6</span> fases operativas</div>
+      <div class="meta-chip"><span>22</span> pasos detallados</div>
+      <div class="meta-chip"><span>4</span> tipos de actividad</div>
+      <div class="meta-chip"><span>1</span> curso listo al final</div>
+    </div>
+  </div>
+</div>
+
+<div class="phase-nav">
+  <button class="pnav-btn on" onclick="goPhase(0,this)"><div class="pnav-inner"><div class="pnav-num">1</div><div class="pnav-label">Planificación</div></div></button>
+  <button class="pnav-btn" onclick="goPhase(1,this)"><div class="pnav-inner"><div class="pnav-num">2</div><div class="pnav-label">Crear el curso</div></div></button>
+  <button class="pnav-btn" onclick="goPhase(2,this)"><div class="pnav-inner"><div class="pnav-num">3</div><div class="pnav-label">Cargar contenido</div></div></button>
+  <button class="pnav-btn" onclick="goPhase(3,this)"><div class="pnav-inner"><div class="pnav-num">4</div><div class="pnav-label">Crear evaluación</div></div></button>
+  <button class="pnav-btn" onclick="goPhase(4,this)"><div class="pnav-inner"><div class="pnav-num">5</div><div class="pnav-label">Inscribir guardas</div></div></button>
+  <button class="pnav-btn" onclick="goPhase(5,this)"><div class="pnav-inner"><div class="pnav-num">6</div><div class="pnav-label">Gestión y cierre</div></div></button>
+</div>
+
+<div class="wrap">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:16.6%"></div></div>
+
+<!-- ====== FASE 1: PLANIFICACIÓN ====== -->
+<div class="phase-pane on" id="ph-0">
+  <div class="phase-header">
+    <div class="phase-num-big">01</div>
+    <div class="phase-title">
+      <h2>Planificación del curso</h2>
+      <p>Antes de tocar Classroom, define el propósito, los objetivos, el contenido y los recursos. Un curso mal planificado genera confusión y bajo cumplimiento.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">1</div>
+      <div class="step-head-info"><h3>Definir el tema puntual y el objetivo</h3><p>¿Qué debe saber el guarda al terminar este curso?</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">El tema elegido para esta guía es: <strong>"Uso correcto del radio de comunicación en situaciones de emergencia."</strong> Este tema es medible, urgente y multimedia — ideal para Classroom.</p>
+      <div class="sb-grid">
+        <div class="sb-box cyan"><h4>Objetivo de aprendizaje</h4><p>Al finalizar, el guarda podrá operar correctamente el radio, usar el protocolo fonético y reportar una emergencia en menos de 30 segundos.</p></div>
+        <div class="sb-box gold"><h4>Población objetivo</h4><p>Todos los guardas de turno de la empresa, sin importar sede o turno. Nivel tecnológico básico.</p></div>
+        <div class="sb-box green"><h4>Duración estimada</h4><p>2 horas totales, distribuidas en 3 módulos cortos que el guarda completa a su propio ritmo.</p></div>
+      </div>
+      <div class="info-box"><strong>Consejo profesional:</strong> Un objetivo bien redactado empieza con un verbo observable: "operar", "reportar", "identificar", "aplicar". Evita objetivos vagos como "entender" o "conocer".</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">2</div>
+      <div class="step-head-info"><h3>Diseñar la estructura de 3 módulos</h3><p>Organiza el contenido en bloques lógicos y progresivos</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">Divide el tema en 3 módulos cortos. Cada módulo debe poder completarse en 40 minutos máximo — se adapta a los descansos del guarda en turno.</p>
+      <ul class="action-list">
+        <li><div class="bullet">M1</div><div><strong>Módulo 1 — Conoce tu radio:</strong> Partes del equipo, encendido, frecuencias y cuidado del dispositivo. <span class="tag tc">Material PDF + Video</span></div></li>
+        <li><div class="bullet">M2</div><div><strong>Módulo 2 — Protocolo de comunicación:</strong> Fraseología estándar, códigos de emergencia, cómo reportar un incidente. <span class="tag tg">Video + Cuestionario</span></div></li>
+        <li><div class="bullet">M3</div><div><strong>Módulo 3 — Práctica y evaluación:</strong> Simulación escrita de reporte por radio y examen final con 15 preguntas. <span class="tag tr">Tarea práctica + Examen</span></div></li>
+      </ul>
+      <div class="warn-box"><strong>Regla de oro:</strong> Nunca publiques todos los módulos al mismo tiempo al inicio. Publica Módulo 1, espera 3 días, publica Módulo 2. Esto genera ritmo y evita que los guardas salten directamente al examen.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">3</div>
+      <div class="step-head-info"><h3>Preparar y organizar los materiales en Google Drive</h3><p>Todo el contenido debe estar listo antes de crear el curso</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">Organiza todo el material en una carpeta de Google Drive antes de crear el curso. Classroom accede a Drive directamente — sin descargar ni subir archivos manualmente.</p>
+      <div class="code-block">📁 Curso Radio Comunicaciones 2025/
+  ├── 📁 Módulo 1 — Conoce tu radio/
+  │     ├── Manual_radio_Motorola.pdf
+  │     └── Video_partes_radio.mp4 (o link YouTube)
+  ├── 📁 Módulo 2 — Protocolo/
+  │     ├── Protocolo_fraseologia_estandar.pdf
+  │     └── Tabla_codigos_emergencia.pdf
+  └── 📁 Módulo 3 — Evaluación/
+        └── (el formulario se crea directamente en Classroom)</div>
+      <div class="info-box"><strong>Tip:</strong> Si no tienes videos propios, busca en YouTube videos de operación de radios Motorola o Kenwood. Classroom permite pegar el link directamente sin descargar el video.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">4</div>
+      <div class="step-head-info"><h3>Definir el sistema de calificación y aprobación</h3><p>Establece cómo se mide el éxito antes de empezar</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">Define la escala de notas y el criterio de aprobación ANTES de publicar el curso. Esto evita reclamos y facilita la generación del reporte final.</p>
+      <div class="sb-grid">
+        <div class="sb-box gold"><h4>Nota de aprobación</h4><p>Mínimo 70/100 en el cuestionario de cada módulo. Mínimo 75/100 en el examen final.</p></div>
+        <div class="sb-box green"><h4>Reintento permitido</h4><p>Cada cuestionario permite hasta 2 intentos. El examen final: 1 solo intento oficial.</p></div>
+        <div class="sb-box red"><h4>Tarea práctica</h4><p>La tarea del Módulo 3 (reporte simulado) es calificada manualmente por el instructor: aprobado / no aprobado.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FASE 2: CREAR EL CURSO ====== -->
+<div class="phase-pane" id="ph-1">
+  <div class="phase-header">
+    <div class="phase-num-big">02</div>
+    <div class="phase-title">
+      <h2>Crear el curso en Classroom</h2>
+      <p>Configura el aula virtual en Google Classroom con toda la información institucional. Este paso toma menos de 5 minutos.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">5</div>
+      <div class="step-head-info"><h3>Acceder a Google Classroom</h3><p>Cómo entrar por primera vez a la plataforma</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">Google Classroom no requiere instalación. Funciona desde el navegador o desde la app móvil.</p>
+      <ul class="action-list">
+        <li><div class="bullet">→</div><div>Abrir Google Chrome (recomendado para mejor compatibilidad).</div></li>
+        <li><div class="bullet">→</div><div>Ir a la dirección: <strong>classroom.google.com</strong></div></li>
+        <li><div class="bullet">→</div><div>Iniciar sesión con la cuenta Gmail del instructor (ej: capacitacion@empresa.com).</div></li>
+        <li><div class="bullet">→</div><div>Si es la primera vez, aceptar los términos de servicio de Google for Education.</div></li>
+        <li><div class="bullet">→</div><div>En la pantalla principal, hacer clic en el botón <strong>"+"</strong> en la esquina superior derecha → seleccionar <strong>"Crear clase"</strong>.</div></li>
+      </ul>
+      <div class="img-mock"><div class="icon">📱</div><p>En <strong>móvil:</strong> descargar la app "Google Classroom" desde Play Store (Android) o App Store (iOS). Ingresar con Gmail. El proceso es idéntico al de escritorio.</p></div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">6</div>
+      <div class="step-head-info"><h3>Completar los datos oficiales del curso</h3><p>Configura el nombre, sección y datos institucionales</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">Classroom te pide 4 campos al crear la clase. Cada campo es visible para los guardas inscritos — usa nombres claros y profesionales.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div><strong>Nombre de la clase:</strong> "Radio Comunicaciones en Emergencias — 2025" <br><span style="font-size:11px;color:var(--light);">Este es el título principal que verá el guarda en su app.</span></div></li>
+        <li><div class="bullet">2</div><div><strong>Sección:</strong> "Capacitación Obligatoria — Supervigilancia" <br><span style="font-size:11px;color:var(--light);">Indica que es un requisito legal, no optativo.</span></div></li>
+        <li><div class="bullet">3</div><div><strong>Asignatura:</strong> "Seguridad y Comunicaciones" <br><span style="font-size:11px;color:var(--light);">Categoría interna del curso.</span></div></li>
+        <li><div class="bullet">4</div><div><strong>Sala:</strong> "Virtual — Todas las sedes" <br><span style="font-size:11px;color:var(--light);">Confirma al guarda que puede cursarlo desde cualquier lugar.</span></div></li>
+      </ul>
+      <div class="warn-box">Una vez creado el curso, Classroom genera automáticamente un <strong>código de clase de 6 caracteres</strong> (ej: "K7M2PQ"). Guárdalo — es lo que compartirás con los guardas para que se inscriban.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">7</div>
+      <div class="step-head-info"><h3>Personalizar la portada visual del curso</h3><p>La primera impresión importa — incluso en una capacitación</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">La portada del curso es lo primero que ve el guarda al inscribirse. Una portada profesional comunica seriedad y genera confianza en el proceso.</p>
+      <ul class="action-list">
+        <li><div class="bullet">→</div><div>En el curso recién creado, hacer clic en <strong>"Seleccionar tema"</strong> (botón en la esquina inferior derecha de la imagen de portada).</div></li>
+        <li><div class="bullet">→</div><div>Elegir una imagen de la galería de Google que tenga tonos oscuros y sobrios (categoría: "General" o "Comunicación").</div></li>
+        <li><div class="bullet">→</div><div>Opción avanzada: clic en <strong>"Subir foto"</strong> y cargar una imagen con el logo de la empresa de seguridad sobre fondo oscuro (recomendado: 1600×400 px).</div></li>
+      </ul>
+      <div class="success-box"><strong>Impacto visual:</strong> Una portada personalizada con el logo de la empresa aumenta la percepción de seriedad del curso y reduce la tasa de abandono.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">8</div>
+      <div class="step-head-info"><h3>Configurar los ajustes avanzados del curso</h3><p>Permisos, comentarios y notificaciones</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">Antes de publicar cualquier contenido, configura los permisos del Tablón para controlar la comunicación del grupo.</p>
+      <div class="sb-grid">
+        <div class="sb-box cyan"><h4>Permisos del Tablón</h4><p>Ir a Configuración (ícono ⚙️) → "Tablón" → seleccionar <strong>"Solo los profesores pueden publicar"</strong> para evitar mensajes fuera de tema.</p></div>
+        <div class="sb-box gold"><h4>Comentarios en tareas</h4><p>Dejar activado "Los estudiantes pueden comentar" para que los guardas hagan preguntas sobre cada actividad específica.</p></div>
+        <div class="sb-box green"><h4>Notificaciones</h4><p>El instructor recibe email automático cada vez que un guarda entrega una tarea. No requiere configuración adicional.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FASE 3: CARGAR CONTENIDO ====== -->
+<div class="phase-pane" id="ph-2">
+  <div class="phase-header">
+    <div class="phase-num-big">03</div>
+    <div class="phase-title">
+      <h2>Cargar el contenido educativo</h2>
+      <p>Publica los materiales de estudio de cada módulo. El contenido correcto convierte el curso en una experiencia formativa real — no solo un trámite.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">9</div>
+      <div class="step-head-info"><h3>Crear los temas (módulos) para organizar el contenido</h3><p>Los temas son las "carpetas" visibles para el guarda</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">Los temas organizan el curso en secciones visibles. El guarda ve claramente el progreso: qué completó y qué le falta.</p>
+      <ul class="action-list">
+        <li><div class="bullet">→</div><div>Ir a la pestaña <strong>"Trabajo en clase"</strong> en el menú superior del curso.</div></li>
+        <li><div class="bullet">→</div><div>Hacer clic en <strong>"Crear"</strong> → seleccionar <strong>"Tema"</strong>.</div></li>
+        <li><div class="bullet">→</div><div>Escribir: <strong>"Módulo 1 — Conoce tu radio de comunicación"</strong> → Enter.</div></li>
+        <li><div class="bullet">→</div><div>Repetir el proceso para: <strong>"Módulo 2 — Protocolo de comunicación"</strong> y <strong>"Módulo 3 — Práctica y evaluación final"</strong>.</div></li>
+        <li><div class="bullet">→</div><div>Los temas se pueden reordenar arrastrándolos. El Módulo 1 debe quedar siempre arriba.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">10</div>
+      <div class="step-head-info"><h3>Publicar el material del Módulo 1 (PDF + Video)</h3><p>El contenido base que el guarda estudia antes de evaluar</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">El material de estudio se publica como "Material" — no tiene calificación, pero es el paso previo obligatorio antes del cuestionario.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div>Dentro del <strong>Módulo 1</strong>, hacer clic en <strong>"Crear"</strong> → <strong>"Material"</strong>.</div></li>
+        <li><div class="bullet">2</div><div>Título: <strong>"Lectura obligatoria — Manual del radio de comunicación"</strong></div></li>
+        <li><div class="bullet">3</div><div>Descripción: <em>"Lee todo el manual antes de ver el video. Tiempo estimado: 20 minutos."</em></div></li>
+        <li><div class="bullet">4</div><div>Adjuntar el PDF: clic en el ícono de <strong>Google Drive</strong> → navegar hasta el archivo Manual_radio_Motorola.pdf → seleccionar.</div></li>
+        <li><div class="bullet">5</div><div>Agregar el video: clic en el ícono de <strong>YouTube</strong> → pegar el link del video (ej: youtu.be/xxxxx) → Enter → el video aparece como vista previa.</div></li>
+        <li><div class="bullet">6</div><div>Verificar que el tema esté asignado a <strong>"Módulo 1 — Conoce tu radio"</strong> en el selector de tema.</div></li>
+        <li><div class="bullet">7</div><div>Hacer clic en <strong>"Publicar"</strong>. Los guardas inscritos reciben una notificación automática.</div></li>
+      </ul>
+      <div class="info-box"><strong>Permisos de Drive:</strong> Al adjuntar archivos desde Drive, Classroom ajusta automáticamente los permisos para que todos los guardas inscritos puedan ver el archivo. No necesitas compartirlo manualmente.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">11</div>
+      <div class="step-head-info"><h3>Publicar el material del Módulo 2 (Protocolo + Tabla de códigos)</h3><p>El contenido técnico específico del protocolo de radio</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">El Módulo 2 es el más técnico. Aquí el guarda aprende la fraseología oficial y los códigos de emergencia.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div>Dentro del <strong>Módulo 2</strong>, crear un <strong>"Material"</strong> con título: <strong>"Protocolo oficial de comunicaciones por radio"</strong>.</div></li>
+        <li><div class="bullet">2</div><div>Adjuntar desde Drive: Protocolo_fraseologia_estandar.pdf <em>y</em> Tabla_codigos_emergencia.pdf (ambos en el mismo material).</div></li>
+        <li><div class="bullet">3</div><div>Descripción: <em>"Estudia la tabla de códigos. La debes memorizar antes de la evaluación. Tiempo: 25 minutos."</em></div></li>
+        <li><div class="bullet">4</div><div>Crear también una <strong>"Pregunta"</strong> de discusión: "¿Cuál es el código que usarías si ves a una persona inconsciente en tu puesto? Escribe tu respuesta."</div></li>
+        <li><div class="bullet">5</div><div>Esta pregunta de reflexión activa al guarda antes de la evaluación formal y el instructor puede ver quién respondió.</div></li>
+      </ul>
+      <div class="warn-box"><strong>Importante:</strong> No publiques el Módulo 3 hasta que los guardas hayan tenido al menos 3 días para estudiar los módulos 1 y 2. Clasifica la fecha de publicación del Módulo 3 para que aparezca automáticamente.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FASE 4: EVALUACIÓN ====== -->
+<div class="phase-pane" id="ph-3">
+  <div class="phase-header">
+    <div class="phase-num-big">04</div>
+    <div class="phase-title">
+      <h2>Crear la evaluación en Google Forms</h2>
+      <p>La evaluación es el corazón del curso. Bien diseñada, mide el aprendizaje real y genera el registro oficial que la empresa necesita.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">12</div>
+      <div class="step-head-info"><h3>Crear el cuestionario del Módulo 2 (evaluación intermedia)</h3><p>Primer punto de control antes del examen final</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">El cuestionario intermedio valida que el guarda estudió el material antes de avanzar al examen final. Se califica automáticamente.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div>Dentro del <strong>Módulo 2</strong>, hacer clic en <strong>"Crear"</strong> → <strong>"Cuestionario de Google Forms"</strong>. Se abre Google Forms automáticamente en una pestaña nueva.</div></li>
+        <li><div class="bullet">2</div><div>Título del formulario: <strong>"Evaluación Módulo 2 — Protocolo de Comunicaciones"</strong></div></li>
+        <li><div class="bullet">3</div><div>Activar calificación automática: ícono ⚙️ (engranaje) → pestaña <strong>"Cuestionario"</strong> → activar <strong>"Convertir en cuestionario"</strong>.</div></li>
+        <li><div class="bullet">4</div><div>Seleccionar: <strong>"Después de que el usuario envíe el formulario"</strong> para que vea su nota inmediatamente.</div></li>
+        <li><div class="bullet">5</div><div>Agregar las preguntas (tipo: opción múltiple con una sola respuesta correcta).</div></li>
+      </ul>
+      <div class="code-block">Ejemplos de preguntas para el cuestionario de radio:
+
+Pregunta 1: Al iniciar una transmisión por radio, lo primero que debe hacer es:
+  ✓ A) Identificarse con su nombre y puesto
+  ✗ B) Dar el mensaje completo de inmediato
+  ✗ C) Esperar a que le hablen primero
+  ✗ D) Verificar la batería antes de hablar
+
+Pregunta 2: El código "10-4" en comunicaciones de seguridad significa:
+  ✗ A) Emergencia médica
+  ✓ B) Mensaje recibido / entendido
+  ✗ C) Solicitar refuerzo
+  ✗ D) Cambiar de frecuencia
+
+Pregunta 3: Si el radio pierde señal durante una emergencia, usted debe:
+  ✗ A) Esperar a que regrese la señal
+  ✓ B) Buscar un punto más alto y reintentar / usar el celular como respaldo
+  ✗ C) Apagar el radio para reiniciarlo
+  ✗ D) Reportar la falla al terminar el turno</div>
+      <div class="info-box"><strong>Para cada pregunta:</strong> Hacer clic en "Clave de respuestas" → seleccionar la opción correcta → asignar puntos (sugerido: 10 puntos por pregunta para un total de 100 si son 10 preguntas).</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">13</div>
+      <div class="step-head-info"><h3>Crear la tarea práctica del Módulo 3</h3><p>El guarda demuestra que puede aplicar lo aprendido</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">La tarea práctica es lo más valioso del curso: el guarda no solo lee — demuestra que puede hacerlo. Esta evidencia es la más poderosa en una auditoría.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div>En el <strong>Módulo 3</strong>, hacer clic en <strong>"Crear"</strong> → <strong>"Tarea"</strong>.</div></li>
+        <li><div class="bullet">2</div><div>Título: <strong>"Práctica: Reporte de emergencia por radio — simulación escrita"</strong></div></li>
+        <li><div class="bullet">3</div><div>Instrucciones en la descripción:<br><em>"Imagina que estás en tu puesto y ves a una persona que cae inconsciente cerca de la entrada. Escribe exactamente lo que dirías por radio para reportar esta emergencia. Usa la fraseología y los códigos estudiados. Puedes escribirlo en un documento de Google Docs o subir una foto de tus notas escritas a mano."</em></div></li>
+        <li><div class="bullet">4</div><div>Tipo de entrega: seleccionar <strong>"Los estudiantes pueden adjuntar archivos"</strong>.</div></li>
+        <li><div class="bullet">5</div><div>Puntos: <strong>100</strong>. Fecha de entrega: 5 días hábiles desde la publicación.</div></li>
+        <li><div class="bullet">6</div><div>Publicar (o programar para 3 días después de publicar el Módulo 2).</div></li>
+      </ul>
+      <div class="success-box"><strong>Calificación manual:</strong> Esta tarea NO se califica automáticamente. El instructor revisa cada respuesta en el panel de calificaciones → la aprueba (100) o pide corrección con un comentario privado. Tiempo estimado: 2 minutos por guarda.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">14</div>
+      <div class="step-head-info"><h3>Crear el examen final (15 preguntas oficiales)</h3><p>El registro legal del aprendizaje del guarda</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">El examen final es el documento oficial que certifica que el guarda fue evaluado. Solo un intento permitido. La nota queda guardada permanentemente en Classroom.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div>En el <strong>Módulo 3</strong>, crear un nuevo <strong>"Cuestionario de Google Forms"</strong>.</div></li>
+        <li><div class="bullet">2</div><div>Título: <strong>"Examen Final — Radio Comunicaciones en Emergencias"</strong></div></li>
+        <li><div class="bullet">3</div><div>Activar calificación automática y configurar: <strong>solo 1 intento</strong> (en Configuración → Cuestionario → "Limitar a 1 respuesta").</div></li>
+        <li><div class="bullet">4</div><div>Crear 15 preguntas que cubran los 3 módulos. Distribuir: 5 preguntas de Módulo 1, 7 del Módulo 2, 3 situacionales del Módulo 3.</div></li>
+        <li><div class="bullet">5</div><div>Puntos: 100 totales (distribuir entre las 15 preguntas según dificultad).</div></li>
+        <li><div class="bullet">6</div><div>En la sección de respuestas, activar: <strong>"Ver respuestas incorrectas"</strong> para que el guarda pueda aprender de sus errores.</div></li>
+        <li><div class="bullet">7</div><div>Nota de aprobación: 75/100. Si reprueba, el instructor decide si autoriza un segundo intento o programa refuerzo.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FASE 5: INSCRIBIR GUARDAS ====== -->
+<div class="phase-pane" id="ph-4">
+  <div class="phase-header">
+    <div class="phase-num-big">05</div>
+    <div class="phase-title">
+      <h2>Inscribir guardas y lanzar el curso</h2>
+      <p>El curso está listo. Ahora llega el momento de abrir las puertas del aula virtual. Dos métodos: por código o por invitación directa.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">15</div>
+      <div class="step-head-info"><h3>Método 1: Inscripción por código de clase</h3><p>El método más rápido — ideal para grupos grandes</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">El código de clase es la forma más rápida de inscribir a muchos guardas simultáneamente. El guarda lo ingresa desde su app y queda inscrito en segundos.</p>
+      <div class="code-block">Mensaje modelo para WhatsApp (copiar y enviar al grupo):
+
+"📱 CAPACITACIÓN OBLIGATORIA 2025
+Tema: Radio Comunicaciones en Emergencias
+
+Sigue estos 3 pasos:
+1️⃣ Descarga 'Google Classroom' de Play Store / App Store
+2️⃣ Abre la app e inicia sesión con tu Gmail
+3️⃣ Toca el botón '+' → 'Unirse a clase'
+   → Ingresa el código: K7M2PQ
+
+Plazo: 30 días. ¿Dudas? Escríbeme aquí."</div>
+      <div class="info-box"><strong>Para desactivar el código:</strong> Si ya inscribiste a todos y no quieres que entre más nadie, ve al curso → Configuración → "Código de clase" → desactivar. Esto no afecta a quienes ya están inscritos.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">16</div>
+      <div class="step-head-info"><h3>Método 2: Invitación directa por correo</h3><p>El método más controlado — ideal para grupos pequeños o sensibles</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">La invitación directa garantiza que solo las personas correctas accedan al curso. El guarda recibe un email con el link de acceso directo.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div>Ir a la pestaña <strong>"Personas"</strong> en el curso.</div></li>
+        <li><div class="bullet">2</div><div>Sección "Estudiantes" → clic en el ícono de <strong>persona con "+"</strong>.</div></li>
+        <li><div class="bullet">3</div><div>Escribir el Gmail de cada guarda (puedes pegar múltiples correos separados por comas).</div></li>
+        <li><div class="bullet">4</div><div>Hacer clic en <strong>"Invitar"</strong>. El guarda recibe un email con el botón "Unirse".</div></li>
+        <li><div class="bullet">5</div><div>Si el guarda no aceptó en 24h, reenviar la invitación desde el mismo panel.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">17</div>
+      <div class="step-head-info"><h3>Publicar el anuncio oficial de lanzamiento</h3><p>El primer mensaje que leen todos los guardas inscritos</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">El anuncio de bienvenida establece el tono del curso, las expectativas y el plazo. Es el primer contacto formal del guarda con la capacitación.</p>
+      <div class="code-block">Texto modelo para el Tablón de Classroom:
+
+"🛡️ Bienvenidos al curso de Radio Comunicaciones en Emergencias.
+
+Este curso es obligatorio y hace parte de tu expediente laboral.
+
+📋 Lo que harás:
+• Estudiar 3 módulos en tu propio tiempo
+• Completar 2 evaluaciones y 1 tarea práctica
+• Obtener tu registro de capacitación certificado
+
+⏰ Plazo final: 30 días a partir de hoy
+✅ Nota mínima de aprobación: 75/100
+
+¿Tienes dudas? Usa los comentarios de cada actividad.
+Inicio recomendado: Módulo 1 ya está disponible. ¡A capacitarse!"</div>
+      <div class="warn-box">Fija este anuncio al inicio del Tablón: hacer clic en los 3 puntos del anuncio → <strong>"Fijar publicación"</strong>. Así permanece visible siempre en la parte superior.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FASE 6: GESTIÓN Y CIERRE ====== -->
+<div class="phase-pane" id="ph-5">
+  <div class="phase-header">
+    <div class="phase-num-big">06</div>
+    <div class="phase-title">
+      <h2>Gestión, seguimiento y cierre oficial</h2>
+      <p>El curso está en marcha. Ahora el instructor hace seguimiento, resuelve bloqueos y genera el reporte final que certifica toda la capacitación.</p>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">18</div>
+      <div class="step-head-info"><h3>Monitorear el progreso diario desde Calificaciones</h3><p>El panel que muestra exactamente quién avanza y quién no</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">La pestaña "Calificaciones" es el centro de control del instructor. Desde aquí se ve el estado de cada guarda en tiempo real.</p>
+      <ul class="action-list">
+        <li><div class="bullet">→</div><div>Ir a la pestaña <strong>"Calificaciones"</strong> en el menú superior del curso.</div></li>
+        <li><div class="bullet">→</div><div>Columnas: cada actividad es una columna. Filas: cada guarda es una fila. Las celdas muestran la nota o el estado.</div></li>
+        <li><div class="bullet">→</div><div>Estados posibles: <strong>Entregado</strong> (verde) · <strong>Faltante</strong> (rojo) · <strong>Calificado</strong> (nota visible) · <strong>Sin entregar</strong> (gris)</div></li>
+        <li><div class="bullet">→</div><div>Hacer clic en una celda "Faltante" → enviar un comentario privado: <em>"Hola [nombre], tienes pendiente el Módulo 1. Recuerda que el plazo cierra el [fecha]."</em></div></li>
+        <li><div class="bullet">→</div><div>Revisión recomendada: una vez al día durante la primera semana, cada 2 días después.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">19</div>
+      <div class="step-head-info"><h3>Calificar manualmente la tarea práctica</h3><p>Revisión de los reportes de radio escritos por los guardas</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">La tarea del Módulo 3 requiere revisión manual. Este proceso toma 2–3 minutos por guarda y es la actividad más enriquecedora del curso.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div>Ir a la tarea "Práctica: Reporte de emergencia por radio" → clic en <strong>"Ver trabajo de los estudiantes"</strong>.</div></li>
+        <li><div class="bullet">2</div><div>Ver la lista de guardas que entregaron. Hacer clic en el nombre de cada uno para ver su entrega.</div></li>
+        <li><div class="bullet">3</div><div>Revisar si el guarda usó la fraseología correcta, incluyó el código adecuado y reportó la ubicación.</div></li>
+        <li><div class="bullet">4</div><div>Si es correcto: ingresar la nota (ej: 100) en el campo de calificación → hacer clic en <strong>"Devolver"</strong>.</div></li>
+        <li><div class="bullet">5</div><div>Si necesita corrección: dejar una nota de 0 + comentario privado con la corrección específica → clic en <strong>"Devolver"</strong> para que el guarda pueda corregir.</div></li>
+      </ul>
+      <div class="info-box"><strong>Ejemplo de comentario de retroalimentación:</strong> "Hola Juan, tu reporte está casi perfecto. Recuerda siempre mencionar el código 10-33 antes de describir la emergencia. ¡Corrige y reenvía!"</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">20</div>
+      <div class="step-head-info"><h3>Publicar el examen final y gestionar el cierre</h3><p>El último paso del aprendizaje — el momento oficial</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">El examen final se publica solo cuando los módulos 1 y 2 están completados por la mayoría del grupo. Publicarlo antes genera trampa y reduce el aprendizaje.</p>
+      <ul class="action-list">
+        <li><div class="bullet">→</div><div>Publicar el examen final en el Módulo 3 cuando el 80% del grupo haya completado los módulos anteriores.</div></li>
+        <li><div class="bullet">→</div><div>Publicar un anuncio en el Tablón: <em>"El examen final ya está disponible. Plazo de entrega: 5 días hábiles. Solo 1 intento. ¡Prepárense bien!"</em></div></li>
+        <li><div class="bullet">→</div><div>Una vez cerrado el plazo, revisar en Calificaciones quién reprobó. Contactar a esos guardas para una sesión de refuerzo por Meet.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">21</div>
+      <div class="step-head-info"><h3>Exportar el reporte oficial a Google Sheets</h3><p>El documento que certifica toda la capacitación ante la empresa y los entes reguladores</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">Google Classroom exporta automáticamente todas las calificaciones a una hoja de cálculo ordenada. Este es el documento oficial de la capacitación.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div>En la pestaña <strong>"Calificaciones"</strong>, hacer clic en el ícono de <strong>Google Sheets</strong> (esquina superior derecha) → <strong>"Copiar al libro de calificaciones"</strong>.</div></li>
+        <li><div class="bullet">2</div><div>Se abre automáticamente un Google Sheets con: Nombre del guarda · Nota Módulo 1 · Nota Módulo 2 · Nota tarea práctica · Nota examen final · Estado general.</div></li>
+        <li><div class="bullet">3</div><div>Agregar una columna manual: <strong>"Aprobó / No aprobó"</strong> (sí/no según la nota mínima definida).</div></li>
+        <li><div class="bullet">4</div><div>Descargar como Excel (.xlsx): Archivo → Descargar → Microsoft Excel.</div></li>
+        <li><div class="bullet">5</div><div>Este archivo es el soporte oficial para auditorías de la Supervigilancia o el Ministerio del Trabajo.</div></li>
+      </ul>
+      <div class="success-box"><strong>Archivado permanente:</strong> El reporte queda guardado automáticamente en Google Drive del instructor. No puede perderse ni adulterarse — Google registra cualquier edición con fecha, hora y usuario.</div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-head" onclick="toggleStep(this)">
+      <div class="step-num-bar">22</div>
+      <div class="step-head-info"><h3>Generar los certificados y cerrar el curso</h3><p>El reconocimiento final para el guarda y el cierre institucional</p></div>
+      <div class="step-toggle">▼</div>
+    </div>
+    <div class="step-body">
+      <p class="sb-lead">Un certificado digital refuerza el valor de la capacitación y motiva al guarda a completar futuros cursos. Se crea con Google Slides y se comparte automáticamente.</p>
+      <ul class="action-list">
+        <li><div class="bullet">1</div><div>Crear una plantilla de certificado en <strong>Google Slides</strong>: logo de la empresa, nombre del curso, espacio para el nombre del guarda, fecha, firma del instructor.</div></li>
+        <li><div class="bullet">2</div><div>Duplicar la diapositiva para cada guarda aprobado, cambiar el nombre y exportar como PDF.</div></li>
+        <li><div class="bullet">3</div><div>Compartir el certificado PDF por correo o como tarea de "devolución" en Classroom (el guarda lo recibe directamente en la app).</div></li>
+        <li><div class="bullet">4</div><div>Anunciar en el Tablón: <em>"¡Curso finalizado! Los certificados están disponibles. Felicitaciones a todos los que aprobaron."</em></div></li>
+        <li><div class="bullet">5</div><div>Archivar el curso en Classroom: clic en los 3 puntos del curso → <strong>"Archivar"</strong>. El curso queda guardado pero ya no activo.</div></li>
+      </ul>
+      <div class="warn-box"><strong>Guardas que no aprobaron:</strong> No los excluyas ni los avergüences. Crea una sesión de refuerzo por Google Meet, comparte el material nuevamente y aplica un examen de recuperación 2 semanas después.</div>
+    </div>
+  </div>
+
+  <!-- RESUMEN FINAL -->
+  <div style="margin-top:2rem;">
+    <h2 style="font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--navy);font-size:1.5rem;margin-bottom:1rem;">Resumen del curso creado</h2>
+    <div class="summary-grid">
+      <div class="sum-card"><div class="sum-icon">🎯</div><div class="sum-label">Tema puntual</div><div class="sum-desc">Radio comunicaciones en emergencias</div></div>
+      <div class="sum-card"><div class="sum-icon">📦</div><div class="sum-label">3 módulos</div><div class="sum-desc">Progresivos y con tiempos definidos</div></div>
+      <div class="sum-card"><div class="sum-icon">📝</div><div class="sum-label">4 actividades</div><div class="sum-desc">Material · Cuestionario · Tarea · Examen</div></div>
+      <div class="sum-card"><div class="sum-icon">📊</div><div class="sum-label">Reporte oficial</div><div class="sum-desc">Google Sheets exportable para auditorías</div></div>
+      <div class="sum-card"><div class="sum-icon">🏅</div><div class="sum-label">Certificados</div><div class="sum-desc">Google Slides → PDF → entregado por Classroom</div></div>
+      <div class="sum-card"><div class="sum-icon">⏱️</div><div class="sum-label">30 días</div><div class="sum-desc">Plazo total del ciclo de capacitación</div></div>
+    </div>
+    <div class="final-dark">
+      <h3>Lo que logras con este sistema</h3>
+      <ul>
+        <li>Un guarda que entra al curso sin saber nada de protocolos de radio sale evaluado, calificado y certificado.</li>
+        <li>La empresa tiene trazabilidad completa: quién estudió, cuándo, qué nota obtuvo y qué entregó.</li>
+        <li>El instructor invirtió menos de 4 horas en crear el curso — que se reutiliza indefinidamente.</li>
+        <li>El costo total de la plataforma: cero. El impacto operacional y legal: invaluable.</li>
+        <li>Este mismo proceso se replica para cualquier otro tema: uso de equipos, defensa personal, atención al público, normas de convivencia laboral.</li>
+      </ul>
+    </div>
+  </div>
+
+  <ul class="checklist" style="margin-top:1.5rem;">
+    <li><div class="check"></div>Planificación completada: objetivo, módulos, materiales y escala de calificación</li>
+    <li><div class="check"></div>Curso creado y configurado en classroom.google.com</li>
+    <li><div class="check"></div>3 módulos publicados con materiales y actividades</li>
+    <li><div class="check"></div>Cuestionarios y examen final con calificación automática activada</li>
+    <li><div class="check"></div>Tarea práctica publicada con instrucciones claras</li>
+    <li><div class="check"></div>Guardas inscritos y anuncio de bienvenida publicado</li>
+    <li><div class="check"></div>Seguimiento diario activo en el panel de calificaciones</li>
+    <li><div class="check"></div>Reporte exportado a Google Sheets y archivado</li>
+    <li><div class="check"></div>Certificados entregados y curso archivado</li>
+  </ul>
+</div>
+
+<!-- BOTONES DE NAVEGACIÓN -->
+<div class="nav-btns">
+  <button class="nav-btn-prev" id="prevBtn" onclick="navigate(-1)" disabled>← Fase anterior</button>
+  <button class="nav-btn-next" id="nextBtn" onclick="navigate(1)">Siguiente fase →</button>
+</div>
+
+</div>
+</div>
+
+<div class="ft">
+  <strong>Conocimiento que protege. Tecnología que no falla.</strong> · Paso a paso Google Classroom · Seguridad Privada · 2025
+</div>
+
+<script>
+let current = 0;
+const total = 6;
+
+function goPhase(idx, btn) {
+  document.querySelectorAll('.phase-pane').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.pnav-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('ph-' + idx).classList.add('on');
+  btn.classList.add('on');
+  current = idx;
+  updateUI();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function navigate(dir) {
+  const newIdx = current + dir;
+  if (newIdx < 0 || newIdx >= total) return;
+  const btns = document.querySelectorAll('.pnav-btn');
+  goPhase(newIdx, btns[newIdx]);
+}
+
+function updateUI() {
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+  document.getElementById('nextBtn').textContent = current === total - 1 ? '✓ Curso completado' : 'Siguiente fase →';
+  const pct = ((current + 1) / total * 100).toFixed(0);
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function toggleStep(head) {
+  const body = head.nextElementSibling;
+  const toggle = head.querySelector('.step-toggle');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  toggle.classList.toggle('open', !isOpen);
+}
+</script>
+<!-- SISTEMA DE CONTROL DE ACCESO - NO ELIMINAR -->
+<style>
+#access-overlay{position:fixed;inset:0;background:#0a0f1e;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;}
+#access-box{background:#1a2035;border:1px solid #2a3a6e;border-radius:16px;padding:40px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+#access-box h2{color:#fff;margin:0 0 8px;font-size:1.4rem;}
+#access-box p{color:#8899bb;margin:0 0 24px;font-size:.9rem;}
+#access-box input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:8px;border:1px solid #2a3a6e;background:#0d1428;color:#fff;font-size:1rem;margin-bottom:12px;outline:none;}
+#access-box input:focus{border-color:#4a7aff;}
+#access-box button{width:100%;padding:12px;border-radius:8px;border:none;background:linear-gradient(135deg,#4a7aff,#7c4aff);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;}
+#access-box button:hover{opacity:.9;}
+#access-err{color:#ff6b6b;font-size:.85rem;margin-top:8px;min-height:20px;}
+#blocked-overlay{position:fixed;inset:0;background:#0a0f1e;z-index:999999;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;}
+#blocked-box{background:#1a2035;border:1px solid #6e2a2a;border-radius:16px;padding:40px;max-width:400px;width:90%;text-align:center;}
+#blocked-box h2{color:#ff6b6b;margin:0 0 12px;}
+#blocked-box p{color:#8899bb;margin:0;}
+</style>
+<div id="blocked-overlay" style="display:none">
+  <div id="blocked-box">
+    <div style="font-size:3rem;margin-bottom:16px">&#x1F512;</div>
+    <h2>Contenido No Disponible</h2>
+    <p>Este recurso ha sido temporalmente bloqueado por el administrador.</p>
+  </div>
+</div>
+<div id="access-overlay" style="display:none">
+  <div id="access-box">
+    <div style="font-size:3rem;margin-bottom:16px">&#x1F510;</div>
+    <h2>Acceso Protegido</h2>
+    <p>Ingresa la clave para ver este contenido</p>
+    <input type="password" id="access-input" placeholder="Contrasena de acceso" onkeydown="if(event.key===String.fromCharCode(13))checkAccess()">
+    <button onclick="checkAccess()">Ingresar</button>
+    <div id="access-err"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var CONFIG={bloqueado:false,requierePassword:false,password:"aiseg2025"};
+  var SESSION_KEY="aiseg_access_"+window.location.pathname;
+  function init(){
+    if(CONFIG.bloqueado){document.getElementById("blocked-overlay").style.display="flex";document.body.style.overflow="hidden";return;}
+    if(CONFIG.requierePassword){var ok=sessionStorage.getItem(SESSION_KEY);if(!ok){document.getElementById("access-overlay").style.display="flex";document.body.style.overflow="hidden";setTimeout(function(){document.getElementById("access-input").focus();},100);}}
+  }
+  window.checkAccess=function(){var val=document.getElementById("access-input").value;if(val===CONFIG.password){sessionStorage.setItem(SESSION_KEY,"1");document.getElementById("access-overlay").style.display="none";document.body.style.overflow="";}else{document.getElementById("access-err").textContent="Contrasena incorrecta. Intentalo de nuevo.";document.getElementById("access-input").value="";document.getElementById("access-input").focus();}};
+  init();
+})();
+</script>
+<!-- FIN SISTEMA DE CONTROL DE ACCESO -->
+</body>
+</html>
